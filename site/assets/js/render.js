@@ -458,13 +458,8 @@ export function faqItems(cfg, lang) {
   if (r.endpoint) items.push([u.howRsvpQ, u.howRsvpA]);
   if (r.deadline) items.push([u.deadlineQ, ui[lang].rsvpDeadline(formatDate(r.deadline, lang, { day: 'numeric', month: 'long', year: 'numeric' }))]);
   if (r.endpoint) items.push([u.companionQ, r.allowCompanions && r.maxPartySize > 1 ? u.companionA(r.maxPartySize) : u.companionNoA]);
-  if (r.endpoint && r.askDietary) items.push([u.dietaryQ, u.dietaryA]);
   if (r.endpoint && r.allowUpdates) items.push([u.changeQ, u.changeA]);
   if (has(cfg.details?.dressCode)) items.push([u.dressQ, t(cfg.details.dressCode, lang)]);
-  const acc = cfg.travel?.accommodation || [];
-  if (cfg.stay) items.push([u.stayQ, u.stayA]);
-  else if (acc.length) items.push([u.stayQ, acc.map((a) => a.name).join(', ') + '.']);
-  if (cfg.venue.mapUrl) items.push([u.howGetQ, u.howGetA]);
   for (const q of cfg.faq || []) {
     if (has(t(q.q, lang)) && has(t(q.a, lang))) items.push([t(q.q, lang), t(q.a, lang)]);
   }

@@ -376,7 +376,9 @@ with sync_playwright() as p:
         tortilla = pg.locator("details.qa", has_text="tortilla")
         tortilla.locator("summary").click()
         expect(tortilla).to_contain_text("27 de febrero de 1798")
-        expect(pg.locator("details.qa", has_text="¿Dónde puedo alojarme?")).to_contain_text("Dónde dormir")
+        # removed on request: no stay / directions / allergies questions in the FAQ
+        for gone in ("¿Dónde puedo alojarme?", "¿Cómo llego al restaurante?", "¿Puedo indicar alergias o una dieta especial?"):
+            expect(pg.locator("details.qa", has_text=gone)).to_have_count(0)
         axe(pg, "stay + faq")
         pg.click("[data-lang=en]")
         expect(pg.locator("#stay-title")).to_have_text("Where to stay")
