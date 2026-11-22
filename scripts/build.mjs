@@ -30,7 +30,7 @@ const { renderHeader, renderMain, renderFooter, renderPrivacy, photoFiles } = aw
 const { ui } = await import(pathToFileURL(path.join(src, 'assets/js/ui.js')).href);
 
 // Every photo in config.js must exist, otherwise the site would show broken images.
-const photos = [config.photos?.hero, config.photos?.story, ...(config.photos?.gallery || [])].filter(Boolean);
+const photos = [config.photos?.hero, config.photos?.story, ...(config.photos?.gallery || []), ...(config.venue?.photos || [])].filter(Boolean);
 const missing = photos.flatMap((p) => {
   const f = photoFiles(p);
   const files = f.srcset ? f.srcset.split(', ').map((x) => x.split(' ')[0]) : [f.src];

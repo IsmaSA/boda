@@ -199,7 +199,9 @@ with sync_playwright() as p:
         pg2 = new_page()
         pg2.goto(SITE)
         vals = [int(x) for x in pg2.locator(".cd__n").all_inner_texts()[:4]]
-        assert all(v >= 0 for v in vals) and vals[0] > 300, vals
+        import datetime as _dt
+        left = (_dt.date(2027, 9, 18) - _dt.date.today()).days
+        assert all(v >= 0 for v in vals) and abs(vals[0] - left) <= 1, (vals, left)
     t_countdown()
 
     @check("FAQ accordion opens and closes (mouse + keyboard)")

@@ -38,6 +38,13 @@ export const config = {
     town: 'Villanueva de la Serena',
     province: 'Badajoz',
     region: 'Extremadura',
+    // Fotos del restaurante en «El lugar» (Cómo llegar). Vacío = no se muestra nada.
+    // Usad fotos vuestras o con permiso del restaurante, preparadas con
+    // scripts/process_photos.py. Ejemplo:
+    // { src: 'assets/img/fotos/casablanca-salon', width: 1280, height: 853,
+    //   alt: { es: 'Salón del Restaurante Casablanca', en: 'Dining hall at Restaurante Casablanca' },
+    //   credit: 'Foto: Restaurante Casablanca' },
+    photos: [],
     // Botón «Cómo llegar»: abre la ficha del restaurante en Google Maps.
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Restaurante%20Casablanca%20Villanueva%20de%20la%20Serena&query_place_id=ChIJ2aPI-adZFA0RfFYsNuMl5xw',
     // Mapa junto a la dirección (Google Maps). null = sin mapa.
@@ -304,7 +311,7 @@ export const config = {
         title: { es: 'En Villanueva de la Serena', en: 'In Villanueva de la Serena' },
         places: [
           { name: 'Hotel AlJardín', distance: { es: 'A unos 600 m', en: 'About 600 m away' },
-            note: { es: 'En la misma Avenida de Chile que el restaurante: se puede volver andando.', en: 'On the same Avenida de Chile as the restaurant: you can walk back.' },
+            note: { es: 'En la misma avenida que el restaurante: se puede volver andando.', en: 'On the same avenue as the restaurant: you can walk back.' },
             phone: '+34 924 84 91 65', url: 'https://www.google.com/maps/search/?api=1&query=Hotel%20AlJard%C3%ADn%20Villanueva%20de%20la%20Serena&query_place_id=ChIJ0c_C4aBZFA0RZe903i1OutM' },
           { name: 'Hotel Suites Moma Centro', distance: { es: 'A algo más de 1 km', en: 'Just over 1 km away' },
             note: { es: 'Hotel pequeño en el centro, cerca de la estación de tren y autobuses.', en: 'Small hotel in the town centre, near the train and bus station.' },
@@ -353,10 +360,11 @@ export const config = {
       },
     },
     {
-      q: { es: '¿Qué tiene que ver Villanueva con Chile?', en: 'What does Villanueva have to do with Chile?' },
+      // Fuente: Turismo de Extremadura (turismoextremadura.juntaex.es), consultado el 22/11/2026.
+      q: { es: '¿Qué ver en Villanueva?', en: 'What is there to see in Villanueva?' },
       a: {
-        es: 'Pedro de Valdivia, que fundó Santiago de Chile en 1541, nació aquí (algunos dicen que en Castuera, pero en Villanueva no se discute). Tiene una estatua en el pueblo, y el restaurante está, cómo no, en la Avenida de Chile.',
-        en: 'Pedro de Valdivia, who founded Santiago de Chile in 1541, was born here (some say in nearby Castuera, but not in Villanueva). He has a statue in town, and the restaurant is, of course, on Avenida de Chile.',
+        es: 'El edificio más famoso es el Ayuntamiento, de 1583, con tres grandes arcos sobre columnas jónicas y el escudo de la Casa de Austria sobre la puerta. También merecen un paseo la Casa de la Tercia, en la antigua judería; la Casa de los Bolos; la iglesia parroquial y la capilla del Santo Sepulcro; el monasterio de San Benito, de 1494 y reconstruido varias veces tras incendios y el saqueo de las tropas de Napoleón, y La Jabonera, una antigua fábrica que hoy acoge actos culturales.',
+        en: 'The best-known building is the Town Hall, from 1583, with three large arches on Ionic columns and the coat of arms of the House of Austria above the door. Also worth a stroll: the Casa de la Tercia, in the old Jewish quarter; the Casa de los Bolos; the parish church and the Santo Sepulcro chapel; the San Benito monastery, built in 1494 and rebuilt several times after fires and looting by Napoleon’s troops; and La Jabonera, a former factory that now hosts cultural events.',
       },
     },
     {

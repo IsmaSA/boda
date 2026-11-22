@@ -800,3 +800,10 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
   .celebrate:not([hidden]) { animation: celebrate-in 0.35s ease-out; }
   @keyframes celebrate-in { from { opacity: 0; transform: translateY(0.5rem) scale(0.98); } }
 }
+
+/* venue photos in "El lugar" */
+.vphotos { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.vphotos figure { margin: 0; }
+.vphotos__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.vphotos figcaption { margin-top: 0.4rem; font-size: var(--step--1); color: var(--ink-soft); }
+.vphotos__credit { color: var(--sage-deep); }
