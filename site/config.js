@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CONFIGURACIÓN DE LA WEB DE LA BODA — Isma & Sara
+   CONFIGURACIÓN DE LA WEB DE LA BODA — Ismael & Sara
    --------------------------------------------------------------------------
    Este es el ÚNICO archivo que necesitáis tocar para cambiar textos y datos.
 
@@ -14,7 +14,7 @@
 
 export const config = {
   couple: {
-    first: 'Isma',
+    first: 'Ismael',
     second: 'Sara',
   },
 
@@ -91,34 +91,34 @@ export const config = {
     story: {
       src: 'assets/img/fotos/pedida', width: 900, height: 1600, position: '50% 68%',
       alt: {
-        es: 'Isma, de rodillas en un mirador sobre una ciudad de tejados rojos, le enseña el anillo a Sara, que se tapa la cara de la emoción',
-        en: 'Isma on one knee at a viewpoint over a town of red roofs, showing Sara the ring as she covers her face',
+        es: 'Ismael, de rodillas en un mirador sobre una ciudad de tejados rojos, le enseña el anillo a Sara, que se tapa la cara de la emoción',
+        en: 'Ismael on one knee at a viewpoint over a town of red roofs, showing Sara the ring as she covers her face',
       },
     },
     gallery: [
       {
         src: 'assets/img/fotos/boda-invitados', width: 1200, height: 1600,
-        alt: { es: 'Isma y Sara, de traje y vestido teja, en la escalinata de piedra de una iglesia', en: 'Isma and Sara, in a suit and a rust-coloured dress, on the stone steps of a church' },
+        alt: { es: 'Ismael y Sara, de traje y vestido teja, en la escalinata de piedra de una iglesia', en: 'Ismael and Sara, in a suit and a rust-coloured dress, on the stone steps of a church' },
       },
       {
         src: 'assets/img/fotos/sofa-gato', width: 1280, height: 960,
-        alt: { es: 'Isma y Sara en el sofá bajo una manta, con su gato naranja dormido encima', en: 'Isma and Sara on the sofa under a blanket, with their ginger cat asleep on top' },
+        alt: { es: 'Ismael y Sara en el sofá bajo una manta, con su gato naranja dormido encima', en: 'Ismael and Sara on the sofa under a blanket, with their ginger cat asleep on top' },
       },
       {
         src: 'assets/img/fotos/cumple-30', width: 1280, height: 1707,
-        alt: { es: 'Isma abraza a Sara, que sostiene al gato naranja, delante de una tarta con velas del número 30', en: 'Isma hugging Sara, who is holding the ginger cat, behind a cake with number 30 candles' },
+        alt: { es: 'Ismael abraza a Sara, que sostiene al gato naranja, delante de una tarta con velas del número 30', en: 'Ismael hugging Sara, who is holding the ginger cat, behind a cake with number 30 candles' },
       },
       {
         src: 'assets/img/fotos/tren', width: 1080, height: 1440,
-        alt: { es: 'Isma pone cara de resignación mientras Sara duerme junto a la ventanilla del tren', en: 'Isma looking resigned while Sara sleeps by the train window' },
+        alt: { es: 'Ismael pone cara de resignación mientras Sara duerme junto a la ventanilla del tren', en: 'Ismael looking resigned while Sara sleeps by the train window' },
       },
       {
         src: 'assets/img/fotos/gato-espalda', width: 1200, height: 1599,
-        alt: { es: 'Sara, tumbada, sonríe junto a Isma mientras el gato naranja descansa sobre su espalda', en: 'Sara, lying down, smiles next to Isma while the ginger cat rests on her back' },
+        alt: { es: 'Sara, tumbada, sonríe junto a Ismael mientras el gato naranja descansa sobre su espalda', en: 'Sara, lying down, smiles next to Ismael while the ginger cat rests on her back' },
       },
       {
         src: 'assets/img/fotos/siesta', width: 1280, height: 1707,
-        alt: { es: 'Sara dormida en el sofá mientras Isma, con la camiseta del Betis, pone cara de sorpresa', en: 'Sara asleep on the sofa while Isma, in a Real Betis shirt, makes a surprised face' },
+        alt: { es: 'Sara dormida en el sofá mientras Ismael, con la camiseta del Betis, pone cara de sorpresa', en: 'Sara asleep on the sofa while Ismael, in a Real Betis shirt, makes a surprised face' },
       },
     ],
   },
@@ -296,6 +296,14 @@ export const config = {
             directions: { from: 'Aeropuerto de Sevilla' } },
         ],
       },
+      {
+        from: { es: 'Nueva York', en: 'New York' },
+        options: [
+          { mode: 'plane', time: { es: 'Unas 7 h de vuelo', en: 'About 7 h flight' },
+            text: { es: 'Vuelo directo desde JFK a Madrid (Iberia, Air Europa y otras, a diario) y después coche, tren o autobús (ver «Madrid»). Conviene dormir una noche en Madrid para el jet lag.', en: 'Direct flight from JFK to Madrid (Iberia, Air Europa and others, daily), then car, train or bus (see “Madrid”). A night in Madrid helps with the jet lag.' },
+            directions: { from: 'Aeropuerto Adolfo Suárez Madrid-Barajas' } },
+        ],
+      },
     ],
   },
 
@@ -399,7 +407,7 @@ export const config = {
 
   privacy: {
     // Email de contacto para corrección o borrado de datos. ⚠️ POR CONFIRMAR
-    // Mientras sea null, el aviso pide contactar directamente con Isma o Sara.
+    // Mientras sea null, el aviso pide contactar directamente con Ismael o Sara.
     contactEmail: null,
     // Hasta cuándo se conservan las respuestas. ⚠️ POR CONFIRMAR
     retainUntil: '2027-12-31',

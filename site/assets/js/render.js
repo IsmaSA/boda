@@ -213,10 +213,11 @@ function schedule(cfg, lang) {
           ${has(t(i.description, lang)) ? `<p>${esc(t(i.description, lang))}</p>` : ''}</div>
         </li>`).join('')}</ol>`
     : `<p class="soon">${esc(u.scheduleSoon)}</p>`;
+  const surprise = has(u.scheduleSurprise) ? `<p class="soon soon--surprise">${esc(u.scheduleSurprise)}</p>` : '';
   return `
 <section class="sec schedule" id="programa" aria-labelledby="schedule-title">
   <h2 class="h2 sec__title" id="schedule-title">${esc(u.scheduleTitle)}</h2>
-  <div class="sec__body">${body}</div>
+  <div class="sec__body">${body}${surprise}</div>
 </section>`;
 }
 

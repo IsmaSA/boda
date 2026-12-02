@@ -34,7 +34,7 @@ h1 span {{ font-family:A; font-style:italic; color:#a4844c; font-size:.86em; mar
 p {{ margin:22px 0 0; font:400 34px/1.2 F; font-variation-settings:'opsz' 36,'SOFT' 100; }}
 </style></head><body>
 <img src="{(IMG / "dehesa.svg").as_uri()}">
-<div class="t"><h1>Isma <span>&amp;</span> Sara</h1><p>18 de septiembre de 2027 · Villanueva de la Serena</p></div>
+<div class="t"><h1>Ismael <span>&amp;</span> Sara</h1><p>18 de septiembre de 2027 · Villanueva de la Serena</p></div>
 </body></html>"""
 
 (IMG / "favicon.svg").write_text(FAVICON, encoding="utf-8")

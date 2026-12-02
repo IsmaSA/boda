@@ -117,7 +117,7 @@ with sync_playwright() as p:
         ctx = browser.new_context(java_script_enabled=False)
         pg = ctx.new_page()
         pg.goto(SITE)
-        for txt in ["Isma", "Sara", "18 de septiembre", "Restaurante Casablanca", "Confirmar asistencia", "Preguntas frecuentes"]:
+        for txt in ["Ismael", "Sara", "18 de septiembre", "Restaurante Casablanca", "Confirmar asistencia", "Preguntas frecuentes"]:
             expect(pg.locator("body")).to_contain_text(txt)
         expect(pg.locator("h1")).to_have_count(1)
         ctx.close()
@@ -137,7 +137,7 @@ with sync_playwright() as p:
         expect(pg.locator("#story-title")).to_have_text("We’re getting married")
         pg.click("[data-lang=es]")
         expect(pg.locator("#story-title")).to_have_text("Nos casamos")
-        assert pg.title().startswith("Isma & Sara")
+        assert pg.title().startswith("Ismael & Sara")
         assert not pg.errors, pg.errors
     t_lang()
 
@@ -278,7 +278,7 @@ with sync_playwright() as p:
         pg = new_page()
         pg.goto(SITE + "#como-llegar")
         tabs = pg.locator(".routes [role=tab]")
-        assert tabs.all_inner_texts() == ["Mérida", "Sevilla", "Madrid", "Barcelona", "Bilbao", "Almería", "Suiza", "Praga", "Fráncfort", "Florencia"], tabs.all_inner_texts()
+        assert tabs.all_inner_texts() == ["Mérida", "Sevilla", "Madrid", "Barcelona", "Bilbao", "Almería", "Suiza", "Praga", "Fráncfort", "Florencia", "Nueva York"], tabs.all_inner_texts()
         expect(pg.locator("#rp-0")).to_be_visible()
         expect(pg.locator("#rp-2")).to_be_hidden()
         tabs.nth(2).click()
@@ -313,7 +313,7 @@ with sync_playwright() as p:
         ctx = browser.new_context(java_script_enabled=False)
         nj = ctx.new_page()
         nj.goto(SITE)
-        expect(nj.locator(".routes__city")).to_have_count(10)
+        expect(nj.locator(".routes__city")).to_have_count(11)
         expect(nj.locator(".routes__tabs")).to_be_hidden()
         expect(nj.locator("#rp-9")).to_be_visible()
         ctx.close()
@@ -753,7 +753,7 @@ with sync_playwright() as p:
         pg.click("[data-viewer-close]")
         # English alt text
         pg.click("[data-lang=en]")
-        assert pg.locator(".story__img").get_attribute("alt").startswith("Isma on one knee")
+        assert pg.locator(".story__img").get_attribute("alt").startswith("Ismael on one knee")
         assert not pg.errors, pg.errors
     t_photos()
 
