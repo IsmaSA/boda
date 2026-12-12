@@ -1,0 +1,33 @@
+name: Mantener despierto el concurso
+
+# Supabase pausa los proyectos gratuitos tras una semana sin actividad.
+# Esto hace una consulta pequeña cada 3 días para que no se duerma.
+# No sustituye a comprobar el proyecto la semana antes de la boda (ver docs/QUIZ.md).
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Consultar el concurso
+        run: |
+          node --input-type=module -e "
+            const { config } = await import('./site/quiz/config.js');
+            if (!config.supabaseUrl || !config.supabaseKey) { console.log('Concurso sin conectar todavía: nada que hacer.'); process.exit(0); }
+            const headers = { 'Content-Type': 'application/json', apikey: config.supabaseKey };
+            if (/^eyJ/.test(config.supabaseKey)) headers.Authorization = 'Bearer ' + config.supabaseKey;
+            const r = await fetch(config.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/quiz_info', { method: 'POST', headers, body: '{}' });
+            const body = await r.text();
+            console.log(r.status, body);
+            if (!r.ok) { console.error('El concurso no responde. Entra en Supabase y comprueba que el proyecto no está en pausa.'); process.exit(1); }
+          "

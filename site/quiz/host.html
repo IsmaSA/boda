@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentador · ¿Cuánto sabéis de los novios?</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1d2619">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="quiz.css">
+  <script type="module" src="js/host.js"></script>
+</head>
+<body class="host">
+  <!-- key gate -->
+  <section class="gate" data-gate hidden>
+    <span class="mono" translate="no" aria-label="Ismael y Sara">I<span class="mono__amp" aria-hidden="true">&amp;</span>S</span>
+    <h1>Panel del presentador</h1>
+    <p>Escribe la clave que pusiste en Supabase. Esta página es solo para quien maneja el juego.</p>
+    <form class="form" data-gate-form novalidate>
+      <div>
+        <label for="pin">Clave del presentador</label>
+        <input class="in" id="pin" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="err" data-gate-err role="alert" hidden></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <div data-shell hidden>
+    <header class="h-top">
+      <span class="mono" translate="no" aria-hidden="true">I<span class="mono__amp">&amp;</span>S</span>
+      <nav class="h-tabs" role="tablist" aria-label="Secciones del panel">
+        <button class="h-tab" role="tab" data-tab="game" aria-selected="true">Juego</button>
+        <button class="h-tab" role="tab" data-tab="questions" aria-selected="false">Preguntas</button>
+        <button class="h-tab" role="tab" data-tab="players" aria-selected="false">Participantes</button>
+        <button class="h-tab" role="tab" data-tab="settings" aria-selected="false">Ajustes</button>
+      </nav>
+      <div class="h-top__end">
+        <span class="h-status" data-status aria-live="polite"></span>
+        <button class="btn btn--ghost btn--small" type="button" data-fs>Pantalla completa</button>
+      </div>
+    </header>
+
+    <section data-panel="game">
+      <div class="stage" data-stage aria-live="polite"></div>
+      <div class="ctl" data-ctl></div>
+    </section>
+
+    <section class="panel" data-panel="questions" hidden></section>
+    <section class="panel" data-panel="players" hidden></section>
+    <section class="panel" data-panel="settings" hidden></section>
+  </div>
+
+  <dialog class="qdlg" data-qdlg aria-labelledby="qdlg-title">
+    <form class="form" method="dialog" data-qform novalidate>
+      <h3 id="qdlg-title" data-qdlg-title>Pregunta</h3>
+      <div>
+        <label for="q-text">Pregunta</label>
+        <textarea id="q-text" name="text" maxlength="300" required></textarea>
+      </div>
+      <fieldset>
+        <legend>Respuestas <span class="hint">(marca la correcta)</span></legend>
+        <div class="ansrow"><input type="radio" name="correct" value="0" aria-label="La correcta es la A"><span class="sw" style="background:var(--a0)" data-shape="0"></span><input class="in" name="a0" maxlength="120" aria-label="Respuesta A" required></div>
+        <div class="ansrow"><input type="radio" name="correct" value="1" aria-label="La correcta es la B"><span class="sw" style="background:var(--a1)" data-shape="1"></span><input class="in" name="a1" maxlength="120" aria-label="Respuesta B" required></div>
+        <div class="ansrow"><input type="radio" name="correct" value="2" aria-label="La correcta es la C"><span class="sw" style="background:var(--a2)" data-shape="2"></span><input class="in" name="a2" maxlength="120" aria-label="Respuesta C" required></div>
+        <div class="ansrow"><input type="radio" name="correct" value="3" aria-label="La correcta es la D"><span class="sw" style="background:var(--a3)" data-shape="3"></span><input class="in" name="a3" maxlength="120" aria-label="Respuesta D" required></div>
+      </fieldset>
+      <div>
+        <label for="q-expl">Explicación <span class="hint">(opcional, se ve al revelar)</span></label>
+        <textarea id="q-expl" name="explanation" maxlength="500"></textarea>
+      </div>
+      <div>
+        <label for="q-time">Tiempo para responder</label>
+        <select id="q-time" name="time_limit"></select>
+      </div>
+      <p class="err" data-qerr role="alert" hidden></p>
+      <div class="dlg__acts">
+        <button class="btn btn--ghost" type="button" data-qcancel>Cancelar</button>
+        <button class="btn" type="submit" data-qsave>Guardar pregunta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="qdlg" data-importdlg aria-labelledby="imp-title">
+    <h3 id="imp-title">Importar preguntas</h3>
+    <p data-import-summary></p>
+    <div class="dlg__acts">
+      <button class="btn btn--ghost" type="button" value="cancel" data-imp="cancel">Cancelar</button>
+      <button class="btn btn--ghost" type="button" data-imp="append">Añadirlas al final</button>
+      <button class="btn" type="button" data-imp="replace">Sustituir las actuales</button>
+    </div>
+  </dialog>
+</body>
+</html>
