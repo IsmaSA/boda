@@ -7,6 +7,16 @@ Juego de preguntas para la boda: los invitados escanean un QR, escriben su nombr
 | Invitados (lo que abre el QR) | `https://ismasa.github.io/boda/quiz/` |
 | Presentador (proyector y panel) | `https://ismasa.github.io/boda/quiz/host.html` |
 
+## Cerrado hasta el día de la boda
+
+El concurso empieza **cerrado a los invitados**. La dirección es pública (GitHub Pages no permite páginas privadas en una cuenta gratuita), pero quien la abra solo ve «Todavía no está abierto»: no puede entrar ni ver ninguna pregunta, porque las preguntas viven en la base de datos, no en la web.
+
+- **Para probarlo vosotros** con el concurso cerrado: abrid `https://ismasa.github.io/boda/quiz/?prueba`, escribid vuestro nombre y la clave del presentador.
+- **Para abrirlo a todos:** panel → **Ajustes** → marcad **Abierto a los invitados** → *Guardar ajustes*. Los móviles que estén mirando la pantalla de «Todavía no está abierto» pasan solos al formulario en unos segundos.
+- Mientras está cerrado, el panel lo recuerda abajo, junto al botón de empezar.
+
+Lo que sí es público, como todo el repositorio de la web: el código, las 18 preguntas de ejemplo de `supabase/quiz.sql` y los PDF de `print/`. **Las preguntas que escribáis en el panel no van al repositorio**: solo están en vuestra base de datos de Supabase.
+
 ## Cómo funciona por dentro
 
 ```
@@ -60,7 +70,7 @@ Portátil del presentador ─┘   (páginas estáticas) └─ · funciones que
 ### 4. Probar
 
 1. Abrid `…/quiz/host.html` en el portátil y escribid la clave del presentador.
-2. Con dos o tres móviles, escanead el QR (o abrid `…/quiz/`), escribid un nombre y jugad una partida entera.
+2. Con dos o tres móviles, abrid `…/quiz/?prueba` (mientras esté cerrado) y entrad con un nombre y la clave; jugad una partida entera.
 3. Al acabar, en **Ajustes → Reiniciar y borrar jugadores**.
 
 ## Preguntas
@@ -86,6 +96,7 @@ Pestaña **Preguntas** del panel. Podéis añadir, editar, reordenar (↑ ↓) y
 - Haced un ensayo con varios móviles unos días antes.
 - Comprobad la cobertura o el wifi del restaurante: cada móvil necesita internet (consume muy pocos datos).
 - Imprimid el cartel y las tarjetas de mesa (`print/quiz/`).
+- **Abrid el concurso a los invitados** (Ajustes → Abierto a los invitados) antes de empezar.
 
 **Durante**
 - Conectad el portátil al proyector **duplicando la pantalla**, abrid `host.html` y pulsad **Pantalla completa** (o la tecla **F**). En pantalla completa, los botones se esconden a los 3 s; aparecen al mover el ratón.
@@ -121,5 +132,5 @@ Pestaña **Preguntas** del panel. Podéis añadir, editar, reordenar (↑ ↓) y
 
 `npm run test:quiz` (necesita `npm install` y Playwright para Python):
 
-1. **Reglas del servidor** (15 pruebas) en Postgres real (PGlite) con `supabase/quiz.sql`, llamando a las funciones con el mismo rol `anon` que usa Supabase: tablas inaccesibles desde la web, respuesta correcta oculta hasta revelar, puntos por rapidez, una sola respuesta, plazo con 1,5 s de margen, clave del presentador y bloqueo, editor de preguntas, reinicio, expulsión y 40 respuestas simultáneas.
-2. **Navegador** (11 pruebas): presentador y varios móviles en contextos separados, contra un servidor local que imita la API de Supabase. Partida completa con 4 móviles (sincronía de la cuenta atrás, revelado automático, clasificación, podio y confeti), incorporación tardía, recarga del móvil, caída de la conexión, expulsión, editor de preguntas (incluidas importación y exportación), ajustes, **30 jugadores simulados respondiendo a la vez** con 2 móviles reales, teclado y pantalla completa, accesibilidad (axe) y móviles de 320 px.
+1. **Reglas del servidor** (16 pruebas) en Postgres real (PGlite) con `supabase/quiz.sql`, llamando a las funciones con el mismo rol `anon` que usa Supabase: tablas inaccesibles desde la web, respuesta correcta oculta hasta revelar, puntos por rapidez, una sola respuesta, plazo con 1,5 s de margen, clave del presentador y bloqueo, editor de preguntas, reinicio, expulsión, concurso cerrado y 40 respuestas simultáneas.
+2. **Navegador** (12 pruebas): presentador y varios móviles en contextos separados, contra un servidor local que imita la API de Supabase. Concurso cerrado y modo prueba; partida completa con 4 móviles (sincronía de la cuenta atrás, revelado automático, clasificación, podio y confeti), incorporación tardía, recarga del móvil, caída de la conexión, expulsión, editor de preguntas (incluidas importación y exportación), ajustes, **30 jugadores simulados respondiendo a la vez** con 2 móviles reales, teclado y pantalla completa, accesibilidad (axe) y móviles de 320 px.

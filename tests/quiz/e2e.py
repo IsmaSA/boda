@@ -119,6 +119,39 @@ def main():
         t_unconfigured()
 
         # ------------------------------------------------------------------
+        @check("Closed to guests: the link only says it is not open; ?prueba + presenter key lets the couple play; opening it in Settings lets everyone in")
+        def t_closed():
+            http("/__reset")
+            sql("update quiz_settings set is_open = false")
+            guest = new_phone()
+            guest.goto(BASE + "/quiz/")
+            expect(guest.locator(".notice h1")).to_have_text("Todavía no está abierto")
+            expect(guest.locator("#name")).to_have_count(0)
+            axe(guest, "closed notice")
+            me = new_phone()
+            me.goto(BASE + "/quiz/?prueba")
+            expect(me.locator(".join__note")).to_contain_text("Modo prueba")
+            me.fill("#name", "Isma")
+            me.fill("#preview", "mala")
+            me.click("[data-join] button")
+            expect(me.locator("[data-err]")).to_have_text("La clave del presentador no es correcta.")
+            me.fill("#preview", PIN)
+            me.click("[data-join] button")
+            expect(me.locator(".wait__big")).to_contain_text("Isma")
+            host = new_host()
+            login(host)
+            expect(host.locator(".ctl__msg")).to_contain_text("Cerrado a los invitados")
+            host.click("[data-tab=settings]")
+            host.check("[name=open]")
+            host.click("[data-settings] button[type=submit]")
+            expect(host.locator(".toast")).to_have_text("Ajustes guardados")
+            guest.reload()
+            expect(guest.locator("#name")).to_be_visible()
+            expect(guest.locator("#preview")).to_have_count(0)
+            join(guest, "Invitada")
+        t_closed()
+
+        # ------------------------------------------------------------------
         @check("Presenter key: wrong key refused; right key opens the panel and survives a reload")
         def t_gate():
             http("/__reset")
@@ -217,6 +250,7 @@ def main():
             expect(host.locator(".slb .lb li").first.locator(".lb__name")).to_have_text("Lucía")
 
             # question 2: nobody answers in time → automatic reveal at the end of the time
+            expect(host.locator("[data-primary]")).to_contain_text("Siguiente pregunta")
             host.keyboard.press("Space")
             expect(phones[3].locator(".q__meta span").first).to_have_text("Pregunta 2 de 3")
             sql("update quiz_game set ends_at = now() + interval '2 seconds'")
@@ -225,6 +259,7 @@ def main():
             expect(phones[0].locator(".res__title")).to_have_text("Sin respuesta", timeout=8000)
 
             # question 3 then the end
+            expect(host.locator("[data-primary]")).to_contain_text("Siguiente pregunta")
             host.keyboard.press("Space")
             expect(phones[0].locator(".q__meta span").first).to_have_text("Pregunta 3 de 3")
             c3 = sql("select correct from quiz__question_at(2)")[0]["correct"]

@@ -9,7 +9,7 @@ import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const SQL = fs.readFileSync(path.join(root, 'supabase/quiz.sql'), 'utf8');
 
-export async function createDb({ pin = 'clave-secreta' } = {}) {
+export async function createDb({ pin = 'clave-secreta', open = true } = {}) {
   const db = await PGlite.create({ extensions: { pgcrypto } });
   await db.exec(`create role anon nologin; create role authenticated nologin;
                  grant usage on schema public to anon, authenticated;`);
@@ -21,6 +21,7 @@ export async function createDb({ pin = 'clave-secreta' } = {}) {
   await db.exec(SQL); // must be safe to run twice
   if (pin) await db.query('select public.quiz_set_pin($1)', [pin]);
   await db.exec('grant usage on schema extensions to anon, authenticated;');
+  if (open) await db.exec('update public.quiz_settings set is_open = true');
   return db;
 }
 

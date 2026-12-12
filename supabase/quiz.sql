@@ -41,6 +41,9 @@ create table if not exists public.quiz_settings (
   pin_locked_until timestamptz
 );
 insert into public.quiz_settings (id) values (1) on conflict do nothing;
+-- Abierto a los invitados. Mientras esté cerrado, solo puede entrar quien
+-- tenga la clave del presentador (para probar).
+alter table public.quiz_settings add column if not exists is_open boolean not null default false;
 
 create table if not exists public.quiz_game (
   id          int primary key default 1 check (id = 1),
@@ -187,7 +190,7 @@ returns jsonb language sql stable security definer set search_path = public, pg_
   select jsonb_build_object(
     'ok', true,
     'title', s.title, 'subtitle', s.subtitle,
-    'phase', g.phase, 'late_joins', s.late_joins,
+    'phase', g.phase, 'late_joins', s.late_joins, 'open', s.is_open,
     'players', (select count(*) from public.quiz_players),
     'has_pin', s.pin_hash is not null)
   from public.quiz_settings s, public.quiz_game g where s.id = 1 and g.id = 1
@@ -195,9 +198,12 @@ $$;
 
 -- Apuntarse con un nombre. Devuelve el identificador y una clave secreta que
 -- el móvil guarda para poder volver si se recarga la página.
-create or replace function public.quiz_join(p_name text)
+-- Con el concurso cerrado, solo se entra dando la clave del presentador (p_preview).
+drop function if exists public.quiz_join(text);
+create or replace function public.quiz_join(p_name text, p_preview text default null)
 returns jsonb language plpgsql volatile security definer set search_path = public, pg_temp as $$
 declare
+  v_pin_err text;
   v_name text := regexp_replace(btrim(coalesce(p_name, '')), '\s+', ' ', 'g');
   v_key  text := public.quiz__name_key(coalesce(p_name, ''));
   v_id   uuid := gen_random_uuid();
@@ -208,6 +214,11 @@ begin
   if char_length(v_name) > 24 then return jsonb_build_object('ok', false, 'error', 'name_too_long'); end if;
   select * into g from public.quiz_game where id = 1;
   select * into s from public.quiz_settings where id = 1;
+  if not s.is_open then
+    if p_preview is null or p_preview = '' then return jsonb_build_object('ok', false, 'error', 'not_open'); end if;
+    v_pin_err := public.quiz__pin_error(p_preview);
+    if v_pin_err is not null then return jsonb_build_object('ok', false, 'error', v_pin_err); end if;
+  end if;
   if g.phase <> 'lobby' and not s.late_joins then return jsonb_build_object('ok', false, 'error', 'closed'); end if;
   if (select count(*) from public.quiz_players) >= 400 then return jsonb_build_object('ok', false, 'error', 'full'); end if;
   if exists (select 1 from public.quiz_players where name_key = v_key) then
@@ -324,7 +335,8 @@ begin
     'q_index', g.q_index, 'q_total', g.q_total, 'started_at', g.started_at, 'ends_at', g.ends_at,
     'questions_available', (select count(*) from public.quiz_questions),
     'settings', jsonb_build_object('title', s.title, 'subtitle', s.subtitle, 'speed_bonus', s.speed_bonus,
-                                   'max_points', s.max_points, 'default_time', s.default_time, 'late_joins', s.late_joins),
+                                   'max_points', s.max_points, 'default_time', s.default_time, 'late_joins', s.late_joins,
+                                   'open', s.is_open),
     'players', coalesce((
       select jsonb_agg(jsonb_build_object(
                'id', p.id, 'name', p.name, 'score', p.score,
@@ -434,7 +446,8 @@ begin
     speed_bonus  = coalesce((p_settings->>'speed_bonus')::boolean, speed_bonus),
     max_points   = coalesce(least(10000, greatest(10, (p_settings->>'max_points')::int)), max_points),
     default_time = coalesce(least(120, greatest(5, (p_settings->>'default_time')::int)), default_time),
-    late_joins   = coalesce((p_settings->>'late_joins')::boolean, late_joins)
+    late_joins   = coalesce((p_settings->>'late_joins')::boolean, late_joins),
+    is_open      = coalesce((p_settings->>'open')::boolean, is_open)
   where id = 1;
   perform public.quiz__bump();
   return jsonb_build_object('ok', true);
@@ -573,7 +586,7 @@ begin
   end loop;
 end $$;
 grant execute on function
-  public.quiz_info(), public.quiz_join(text), public.quiz_state(uuid, text), public.quiz_answer(uuid, text, int, int),
+  public.quiz_info(), public.quiz_join(text, text), public.quiz_state(uuid, text), public.quiz_answer(uuid, text, int, int),
   public.quiz_admin_state(text), public.quiz_admin_action(text, text, jsonb), public.quiz_admin_settings(text, jsonb),
   public.quiz_admin_questions(text), public.quiz_admin_save_question(text, jsonb),
   public.quiz_admin_delete_question(text, uuid), public.quiz_admin_reorder(text, jsonb),

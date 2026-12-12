@@ -286,3 +286,16 @@ test('40 people answering at the same moment: every answer counted once', async 
   assert.equal(s.answered, 40);
   assert.equal(s.counts.reduce((x, y) => x + y, 0), 40);
 });
+
+test('closed quiz: guests cannot join; the presenter can, with the key, to try it out', async () => {
+  const db = await createDb({ open: false });
+  assert.equal((await rpc(db, 'quiz_info')).open, false);
+  assert.equal((await join(db, 'Curioso')).error, 'not_open');
+  assert.equal((await rpc(db, 'quiz_join', { p_name: 'Curioso', p_preview: 'mala' })).error, 'bad_pin');
+  const me = await rpc(db, 'quiz_join', { p_name: 'Isma', p_preview: PIN });
+  assert.equal(me.ok, true);
+  assert.equal((await state(db, me)).ok, true);
+  await rpc(db, 'quiz_admin_settings', { p_pin: PIN, p_settings: { open: true } });
+  assert.equal((await rpc(db, 'quiz_admin_state', { p_pin: PIN })).settings.open, true);
+  assert.equal((await join(db, 'Invitada')).ok, true);
+});

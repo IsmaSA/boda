@@ -28,6 +28,9 @@ let lostQ = -1;            // question we failed to answer (too late)
 let celebrated = false;
 let sendError = '';      // shown above the answers after a failed send
 
+const PREVIEW = new URLSearchParams(location.search).has('prueba');
+let closedTimer = 0;
+
 const JOIN_ERRORS = {
   name_required: 'Escribe tu nombre o un apodo.',
   name_too_long: 'Como mucho 24 letras.',
@@ -35,6 +38,9 @@ const JOIN_ERRORS = {
   closed: 'La partida ya ha empezado y no se admiten más jugadores.',
   full: 'El juego está lleno.',
   network: 'No hay conexión. Comprueba los datos o el wifi y vuelve a probar.',
+  not_open: 'El concurso todavía no está abierto.',
+  bad_pin: 'La clave del presentador no es correcta.',
+  locked: 'Demasiados intentos con la clave. Espera 10 minutos.',
   server: 'El servidor no responde. Prueba de nuevo en unos segundos.',
 };
 
@@ -47,6 +53,16 @@ async function showJoin(message = '') {
   viewKey = 'join';
   const info = await rpc('quiz_info');
   if (viewKey !== 'join') return;
+  clearTimeout(closedTimer);
+  const closed = info.ok && !info.open;
+  if (closed && !PREVIEW) {
+    // nobody but the presenter can play yet; check again now and then, so the
+    // page turns into the join form by itself when the presenter opens the quiz
+    app.innerHTML = `<section class="notice"><h1>Todavía no está abierto</h1>
+      <p>El concurso se abrirá durante la boda. Entonces podrás entrar desde aquí o escaneando el código otra vez.</p></section>`;
+    closedTimer = setTimeout(() => { if (viewKey === 'join') showJoin(); }, 15000);
+    return;
+  }
   const title = info.ok ? info.title : '¿CUÁNTO SABÉIS DE LOS NOVIOS?';
   const sub = info.ok ? info.subtitle : '';
   app.innerHTML = `
@@ -59,9 +75,13 @@ async function showJoin(message = '') {
           <input id="name" name="name" maxlength="24" autocomplete="nickname" autocapitalize="words" enterkeyhint="go" required aria-describedby="name-err">
           <p class="err" id="name-err" data-err ${message ? '' : 'hidden'}>${esc(message)}</p>
         </div>
+        ${closed ? `<div class="field">
+          <label for="preview">Clave del presentador</label>
+          <input id="preview" type="password" autocomplete="current-password">
+        </div>` : ''}
         <button class="btn btn--big" type="submit">Entrar al juego</button>
       </form>
-      <p class="join__note">${info.ok && info.phase !== 'lobby' ? 'La partida ya ha empezado: entrarás en la pregunta en curso. ' : ''}Solo guardamos tu nombre, y solo para este juego.</p>
+      <p class="join__note">${closed ? 'Modo prueba: el concurso está cerrado a los invitados y solo se entra con la clave del presentador. ' : ''}${info.ok && info.phase !== 'lobby' ? 'La partida ya ha empezado: entrarás en la pregunta en curso. ' : ''}Solo guardamos tu nombre, y solo para este juego.</p>
     </section>`;
   const form = app.querySelector('[data-join]');
   const input = form.querySelector('input');
@@ -74,7 +94,8 @@ async function showJoin(message = '') {
     if (!name) { err.textContent = JOIN_ERRORS.name_required; err.hidden = false; input.focus(); return; }
     btn.disabled = true;
     btn.textContent = 'Entrando…';
-    const r = await rpc('quiz_join', { p_name: name });
+    const preview = form.querySelector('#preview')?.value;
+    const r = await rpc('quiz_join', preview ? { p_name: name, p_preview: preview } : { p_name: name });
     if (r.ok) {
       me = { player: r.player, token: r.token, name: r.name };
       store.set(me);

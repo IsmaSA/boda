@@ -127,7 +127,9 @@ async function act(action, arg = {}) {
   $$('[data-ctl] button').forEach((b) => { b.disabled = true; });
   const r = await rpc('quiz_admin_action', { p_pin: pin, p_action: action, p_arg: arg });
   busy = false;
-  if (!r.ok) toast(errText(r));
+  // wrong_phase usually means the game already moved on its own (e.g. the
+  // automatic reveal fired just as the key was pressed): just refresh.
+  if (!r.ok && r.error !== 'wrong_phase') toast(errText(r));
   ctlKey = '';
   await poll();
 }
@@ -280,7 +282,7 @@ setInterval(tick, 150);
 function renderControls() {
   const ctl = $('[data-ctl]');
   const last = st.q_index + 1 >= st.q_total;
-  const key = [st.phase, last, st.questions_available > 0, autoReveal, busy].join(':');
+  const key = [st.phase, last, st.questions_available > 0, autoReveal, busy, st.settings.open].join(':');
   if (key === ctlKey) return;
   ctlKey = key;
   const b = (action, label, { primary = false, cls = '' } = {}) =>
@@ -289,6 +291,7 @@ function renderControls() {
   if (st.phase === 'lobby') {
     html = b('start', 'Empezar el juego', { primary: true });
     if (!st.questions_available) html += `<span class="ctl__msg">Añade preguntas en la pestaña Preguntas.</span>`;
+    else if (!st.settings.open) html += `<span class="ctl__msg">Cerrado a los invitados: solo entra quien tenga la clave. Ábrelo en Ajustes.</span>`;
   } else if (st.phase === 'question') {
     html = b('reveal', 'Revelar respuesta', { primary: true }) + b('add_time', '+10 segundos') + b('end_now', 'Terminar el tiempo') +
       `<label><input type="checkbox" data-auto ${autoReveal ? 'checked' : ''}> Revelar sola al acabar el tiempo o cuando respondan todos</label>`;
@@ -541,6 +544,8 @@ function renderSettings() {
       <div><label for="s-max">Puntos por acierto</label><input class="in" id="s-max" name="max_points" type="number" min="10" max="10000" step="10" value="${s.max_points}"></div>
       <label class="check"><input type="checkbox" name="speed_bonus" ${s.speed_bonus ? 'checked' : ''}> Más puntos cuanto antes se responda <span class="hint">(acertar al final del tiempo da la mitad)</span></label>
       <label class="check"><input type="checkbox" name="late_joins" ${s.late_joins ? 'checked' : ''}> Dejar entrar con la partida empezada</label>
+      <label class="check"><input type="checkbox" name="open" ${s.open ? 'checked' : ''}> Abierto a los invitados <span class="hint">(si no, quien abra el enlace ve «Todavía no está abierto»)</span></label>
+      <p class="hint" style="margin:0">Para probarlo tú con el concurso cerrado: abre <a href="./?prueba" target="_blank" style="color:inherit">${esc(config.publicUrl.replace(/^https?:\/\//, ''))}?prueba</a> y entra con tu nombre y esta misma clave.</p>
       <div><button class="btn" type="submit">Guardar ajustes</button></div>
     </form>
     <h2 style="margin-top:2.5rem">Reiniciar</h2>
@@ -554,7 +559,7 @@ function renderSettings() {
     const f = e.currentTarget;
     const r = await rpc('quiz_admin_settings', { p_pin: pin, p_settings: {
       title: f.title.value, subtitle: f.subtitle.value, default_time: Number(f.default_time.value),
-      max_points: Number(f.max_points.value), speed_bonus: f.speed_bonus.checked, late_joins: f.late_joins.checked,
+      max_points: Number(f.max_points.value), speed_bonus: f.speed_bonus.checked, late_joins: f.late_joins.checked, open: f.open.checked,
     } });
     toast(r.ok ? 'Ajustes guardados' : errText(r));
     await poll();
