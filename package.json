@@ -8,15 +8,12 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "start": "node scripts/build.mjs && node scripts/serve.mjs",
-    "test:backend": "node --test tests/backend.test.mjs",
-    "test:quiz": "node tests/quiz/run.mjs",
-    "quiz:print": "python3 scripts/make_quiz_qr.py && python3 scripts/make_quiz_poster.py"
+    "test:backend": "node --test tests/backend.test.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@electric-sql/pglite": "^0.3.16",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
     "axe-core": "^4.14.0"

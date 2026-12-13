@@ -150,10 +150,6 @@ Las pruebas de navegador usan un **emulador** que ejecuta el `Code.gs` real con 
 - Tipografías propias (Fraunces e Instrument Sans, licencia SIL OFL) en `assets/fonts/`; la cursiva solo incluye el «&» (4 KB). Sin peticiones a terceros al cargar la web.
 - Sin cookies ni analítica. `noindex`: la web no aparece en buscadores (quitad la etiqueta `robots` de `site/index.html` si queréis lo contrario).
 
-## 8. Concurso para la boda
-
-En `site/quiz/` hay un juego de preguntas para el banquete: los invitados juegan desde el móvil escaneando un QR y vosotros lo manejáis desde el proyector. Necesita un proyecto gratuito de Supabase. Todo está explicado en **[docs/QUIZ.md](docs/QUIZ.md)**; el cartel y las tarjetas para imprimir están en `print/quiz/`.
-
 ## Créditos
 
 Ver [`docs/CREDITS.md`](docs/CREDITS.md).
