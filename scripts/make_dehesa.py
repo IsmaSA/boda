@@ -98,21 +98,70 @@ def stork(x, y, scale, flip=False):
     return f"""
   <g transform="translate({x},{y}) scale({sx:.2f},{scale:.2f})" class="stork">
     <path d="M-30,1 L-52,4 M-30,3 L-51,7" stroke="#B9774E" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="wing wing-up">
     <path d="M-12,-2 C-16,-16 -26,-30 -40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-4,-28 4,-14 10,-2 Z" fill="#FBF8F1"/>
     <path d="M-40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-6,-31 -1,-22 3,-14 C-1,-20 -8,-28 -16,-34 C-24,-37 -32,-40 -40,-42 Z" fill="{INK}"/>
+    </g>
     <path d="M-34,0 C-24,-5 -6,-6 10,-4 C18,-3 24,-2 30,-2 L44,-3 C46,-2 46,0 44,1 L30,2 C22,4 10,6 -4,6 C-18,6 -28,4 -34,0 Z" fill="#FBF8F1"/>
     <path d="M44,-3 L58,-1 L44,1 Z" fill="#B9774E"/>
     <circle cx="41" cy="-1.4" r="0.9" fill="{INK}"/>
+    <g class="wing wing-down">
     <path d="M-6,4 C-2,18 8,32 24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C34,34 24,18 16,4 Z" fill="#FBF8F1"/>
     <path d="M24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C38,40 32,30 27,21 C26,28 25,36 24,44 Z" fill="{INK}"/>
+    </g>
   </g>"""
+
+
+def cloud(x, y, s, dur, phase):
+    """Soft cloud that drifts across the sky; static at (x, y) if motion is off."""
+    return (
+        f'<g class="drift" style="--from:{-200 - x}px;--to:{1800 - x}px;animation-duration:{dur}s;animation-delay:{-phase * dur:.1f}s">'
+        f'<g transform="translate({x},{y}) scale({s})" fill="#FFFFFF" opacity="0.75">'
+        '<ellipse cx="0" cy="0" rx="90" ry="18"/><ellipse cx="-30" cy="-12" rx="38" ry="22"/>'
+        '<ellipse cx="18" cy="-18" rx="44" ry="28"/><ellipse cx="55" cy="-6" rx="30" ry="17"/></g></g>'
+    )
+
+
+def flight(x, y, scale, dur, flap, bob):
+    """Stork crossing the sky. It starts at (x, y), which is also where it
+    stays when the visitor prefers reduced motion."""
+    lo, hi = -160 - x, 1760 - x
+    start = -lo / (hi - lo) * dur
+    return (
+        f'<g class="fly" style="--from:{lo}px;--to:{hi}px;animation-duration:{dur}s;animation-delay:{-start:.1f}s">'
+        f'<g class="bob" style="animation-duration:{bob}s">'
+        f'<g style="--flap:{flap}s">' + stork(x, y, scale) + "</g></g></g>"
+    )
+
+
+ANIM = """
+@media (prefers-reduced-motion: no-preference) {
+  .fly, .drift { animation: across linear infinite; }
+  .bob { animation: bob ease-in-out infinite alternate; }
+  .wing { animation: flap var(--flap, 1.6s) ease-in-out infinite; }
+  .wing-down { animation-name: flap-low; }
+  .sunrise { animation: sunrise 7s cubic-bezier(.2,.7,.2,1) both; }
+  .halo { transform-origin: 1170px 560px; animation: pulse 4.5s ease-in-out infinite alternate; }
+  .h2 { animation-delay: -2.2s; }
+}
+@keyframes across { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+@keyframes bob { from { transform: translateY(-14px); } to { transform: translateY(16px); } }
+@keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.35); } }
+@keyframes flap-low { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.55); } }
+@keyframes sunrise { from { transform: translateY(95px); } to { transform: translateY(0); } }
+@keyframes pulse { from { transform: scale(0.93); } to { transform: scale(1.09); } }
+"""
 
 
 parts = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="dehesa-t">',
     '<title id="dehesa-t">Ilustración de una dehesa extremeña al final del verano, con encinas, rastrojos dorados y dos cigüeñas en vuelo</title>',
+    f'<style>{ANIM}</style>',
     f'<rect width="{W}" height="{H}" fill="{SKY}"/>',
-    f'<circle cx="1170" cy="560" r="120" fill="{SUN}" opacity="0.7" class="sun"/>',
+    f'<g class="sunrise"><circle cx="1170" cy="560" r="165" fill="{SUN}" opacity="0.28" class="halo h2"/>'
+    f'<circle cx="1170" cy="560" r="142" fill="{SUN}" opacity="0.4" class="halo"/>'
+    f'<circle cx="1170" cy="560" r="120" fill="{SUN}" opacity="0.9" class="sun"/></g>',
+    cloud(260, 430, 1.0, 95, 0.22) + cloud(820, 370, 0.7, 120, 0.55) + cloud(1340, 455, 0.85, 80, 0.8),
 ]
 
 far = ridge(585, 26, [(1.2, 1.0), (3.1, 0.45), (7.0, 0.18)])
@@ -156,7 +205,13 @@ oaks_near = (
 parts.append(f'<g class="layer layer-meadow"><path d="{area_path(meadow)}" fill="{MEADOW}"/>{oaks_near}</g>')
 parts.append(f'<g class="layer layer-near"><path d="{area_path(near)}" fill="{NEAR}"/></g>')
 
-parts.append('<g class="storks">' + stork(1010, 300, 1.15) + stork(1130, 352, 0.95) + "</g>")
+parts.append(
+    '<g class="storks">'
+    + flight(1010, 300, 1.15, 26, 1.5, 3.2)
+    + flight(1130, 352, 0.95, 31, 1.3, 2.7)
+    + flight(330, 335, 0.62, 44, 1.1, 2.3)
+    + "</g>"
+)
 parts.append("</svg>")
 
 with open("site/assets/img/dehesa.svg", "w", encoding="utf-8") as fh:

@@ -221,6 +221,26 @@ function schedule(cfg, lang) {
 </section>`;
 }
 
+// Venue photos: swipe on touch screens, arrows everywhere.
+function carousel(list, lang) {
+  if (!list.length) return '';
+  const u = ui[lang];
+  const many = list.length > 1;
+  return `
+    <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="${esc(u.travelVenue)}">
+      <div class="carousel__view">
+        <ul class="carousel__track" role="list" tabindex="0">${list.map((p) => `
+          <li class="carousel__slide"><figure>${picture(p, lang, 'carousel__img', { sizes: '(min-width: 48rem) 44rem, 92vw' })}
+            ${has(t(p.caption, lang)) || p.credit ? `<figcaption>${esc(t(p.caption, lang) || '')}${p.credit ? `<span class="carousel__credit">${has(t(p.caption, lang)) ? ' · ' : ''}${esc(t(p.credit, lang))}</span>` : ''}</figcaption>` : ''}
+          </figure></li>`).join('')}
+        </ul>${many ? `
+        <button type="button" class="carousel__btn carousel__btn--prev" data-prev aria-label="${esc(u.viewer.prev)}"><span aria-hidden="true">‹</span></button>
+        <button type="button" class="carousel__btn carousel__btn--next" data-next aria-label="${esc(u.viewer.next)}"><span aria-hidden="true">›</span></button>` : ''}
+      </div>${many ? `
+      <p class="carousel__count" data-slide-count aria-live="polite">${esc(u.viewer.count(1, list.length))}</p>` : ''}
+    </div>`;
+}
+
 function travel(cfg, lang) {
   const u = ui[lang];
   const d = cfg.details || {};
@@ -230,10 +250,7 @@ function travel(cfg, lang) {
   blocks.push(`<div class="tblock${vphotos.length ? ' tblock--wide tblock--venue' : ''}"><h3 class="h3">${esc(u.travelVenue)}</h3>
     <p><span translate="no">${esc(cfg.venue.name)}</span><br>${venueLines(cfg).map(esc).join('<br>')}</p>
     ${cfg.venue.mapUrl ? `<p><a class="link" href="${esc(cfg.venue.mapUrl)}" target="_blank" rel="noopener">${esc(u.directions)}<span class="sr"> ${esc(u.directionsHint)}</span></a></p>` : ''}
-    ${vphotos.length ? `<ul class="vphotos" role="list">${vphotos.map((p) => `
-      <li><figure>${picture(p, lang, 'vphotos__img', { sizes: '(min-width: 48rem) 30vw, 90vw' })}
-        ${has(t(p.caption, lang)) || p.credit ? `<figcaption>${esc(t(p.caption, lang) || '')}${p.credit ? `<span class="vphotos__credit">${has(t(p.caption, lang)) ? ' · ' : ''}${esc(t(p.credit, lang))}</span>` : ''}</figcaption>` : ''}
-      </figure></li>`).join('')}</ul>` : ''}</div>`);
+    ${carousel(vphotos, lang)}</div>`);
   if (has(d.parking)) blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.parking)}</h3><p>${esc(t(d.parking, lang))}</p></div>`);
   if (has(d.transport)) blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.transport)}</h3><p>${esc(t(d.transport, lang))}</p></div>`);
   if (acc.length) {

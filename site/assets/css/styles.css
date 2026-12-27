@@ -750,7 +750,7 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
 
 @media (pointer: fine) { html { overscroll-behavior-y: none; } }
 @media print {
-  .header, .hero__art, .rsvp, .countdown { display: none !important; }
+  .header, .hero__art, .rsvp, .countdown, .carousel__btn { display: none !important; }
   .closing, .footer { background: none; color: var(--ink); }
 }
 
@@ -802,9 +802,17 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
 }
 
 /* venue photos in "El lugar" */
-.vphotos { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
-.vphotos figure { margin: 0; }
-.vphotos__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
-.vphotos figcaption { margin-top: 0.4rem; font-size: var(--step--1); color: var(--ink-soft); }
-.vphotos__credit { color: var(--sage-deep); }
+.carousel { max-width: 44rem; margin-top: 1.25rem; }
+.carousel__view { position: relative; }
+.carousel__track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__slide { flex: 0 0 100%; scroll-snap-align: start; }
+.carousel__slide figure { margin: 0; }
+.carousel__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.carousel figcaption { margin-top: 0.4rem; font-size: var(--step--1); color: var(--ink-soft); }
+.carousel__credit { color: var(--sage-deep); }
+.carousel__btn { position: absolute; top: 45%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(244 238 226 / 0.9); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.carousel__btn--prev { left: 0.6rem; }
+.carousel__btn--next { right: 0.6rem; }
+.carousel__count { margin: 0.4rem 0 0; font-size: var(--step--1); color: var(--sage-deep); text-align: center; }
 .soon--surprise { margin-top: 0.75rem; font-style: italic; color: var(--sage-deep); }

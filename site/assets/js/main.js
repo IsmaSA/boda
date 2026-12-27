@@ -6,6 +6,7 @@ import { countdown } from './time.js';
 import { initRsvp, snapshotForm, restoreForm } from './rsvp.js';
 import { initGallery } from './gallery.js';
 import { initMap } from './map.js';
+import { initCarousel } from './carousel.js';
 import { initRoutes } from './routes.js';
 
 const PRERENDERED = document.documentElement.lang || 'es';
@@ -119,6 +120,7 @@ function wire() {
   initRsvp($main.querySelector('[data-rsvp]'), config, lang, rsvpState);
   initGallery($main, config, lang);
   initMap($main);
+  initCarousel($main, lang);
   initRoutes($main);
 }
 
