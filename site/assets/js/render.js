@@ -230,7 +230,7 @@ function carousel(list, lang) {
     <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="${esc(u.travelVenue)}">
       <div class="carousel__view">
         <ul class="carousel__track" role="list" tabindex="0">${list.map((p) => `
-          <li class="carousel__slide"><figure>${picture(p, lang, 'carousel__img', { sizes: '(min-width: 48rem) 44rem, 92vw' })}
+          <li class="carousel__slide"><figure>${picture(p, lang, p.fit === 'contain' ? 'carousel__img carousel__img--whole' : 'carousel__img', { sizes: '(min-width: 48rem) 44rem, 92vw' })}
             ${has(t(p.caption, lang)) || p.credit ? `<figcaption>${esc(t(p.caption, lang) || '')}${p.credit ? `<span class="carousel__credit">${has(t(p.caption, lang)) ? ' · ' : ''}${esc(t(p.credit, lang))}</span>` : ''}</figcaption>` : ''}
           </figure></li>`).join('')}
         </ul>${many ? `
