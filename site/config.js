@@ -38,7 +38,7 @@ export const config = {
     town: 'Villanueva de la Serena',
     province: 'Badajoz',
     region: 'Extremadura',
-    // Fotos del restaurante en «El lugar» (Cómo llegar). Vacío = no se muestra nada.
+    // Fotos del restaurante en «La boda», debajo de la dirección. Vacío = no se muestra nada.
     // Usad fotos vuestras o con permiso del restaurante, preparadas con
     // scripts/process_photos.py. Ejemplo:
     // { src: 'assets/img/fotos/casablanca-salon', width: 1280, height: 853,

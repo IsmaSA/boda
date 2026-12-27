@@ -181,6 +181,7 @@ function details(cfg, lang) {
       </div>
       ${mapBlock(cfg, lang)}
     </div>
+    ${carousel((cfg.venue.photos || []).filter((p) => p && p.src), lang)}
     ${rows.length ? `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
     ${(d.notes || []).length ? `<ul class="notes">${d.notes.map((n) => `<li>${esc(t(n, lang))}</li>`).join('')}</ul>` : ''}
   </div>
@@ -246,11 +247,9 @@ function travel(cfg, lang) {
   const d = cfg.details || {};
   const acc = cfg.travel?.accommodation || [];
   const blocks = [];
-  const vphotos = (cfg.venue.photos || []).filter((p) => p && p.src);
-  blocks.push(`<div class="tblock${vphotos.length ? ' tblock--wide tblock--venue' : ''}"><h3 class="h3">${esc(u.travelVenue)}</h3>
+  blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.travelVenue)}</h3>
     <p><span translate="no">${esc(cfg.venue.name)}</span><br>${venueLines(cfg).map(esc).join('<br>')}</p>
-    ${cfg.venue.mapUrl ? `<p><a class="link" href="${esc(cfg.venue.mapUrl)}" target="_blank" rel="noopener">${esc(u.directions)}<span class="sr"> ${esc(u.directionsHint)}</span></a></p>` : ''}
-    ${carousel(vphotos, lang)}</div>`);
+    ${cfg.venue.mapUrl ? `<p><a class="link" href="${esc(cfg.venue.mapUrl)}" target="_blank" rel="noopener">${esc(u.directions)}<span class="sr"> ${esc(u.directionsHint)}</span></a></p>` : ''}</div>`);
   if (has(d.parking)) blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.parking)}</h3><p>${esc(t(d.parking, lang))}</p></div>`);
   if (has(d.transport)) blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.transport)}</h3><p>${esc(t(d.transport, lang))}</p></div>`);
   if (acc.length) {
