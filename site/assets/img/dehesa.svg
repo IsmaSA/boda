@@ -6,6 +6,7 @@
   .bob { animation: bob ease-in-out infinite alternate; }
   .wing { animation: flap var(--flap, 1.6s) ease-in-out infinite; }
   .wing-down { animation-name: flap-low; }
+  .prop { animation: spin .18s linear infinite alternate; }
   .sunrise { animation: sunrise 7s cubic-bezier(.2,.7,.2,1) both; }
   .halo { transform-origin: 1170px 560px; animation: pulse 4.5s ease-in-out infinite alternate; }
   .h2 { animation-delay: -2.2s; }
@@ -15,6 +16,7 @@
 @keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.35); } }
 @keyframes flap-low { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.55); } }
 @keyframes sunrise { from { transform: translateY(95px); } to { transform: translateY(0); } }
+@keyframes spin { from { transform: scaleY(1); } to { transform: scaleY(.15); } }
 @keyframes pulse { from { transform: scale(0.93); } to { transform: scale(1.09); } }
 </style>
 <rect width="1600" height="1000" fill="#F4EEE2"/>
@@ -69,4 +71,5 @@
     <path d="M24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C38,40 32,30 27,21 C26,28 25,36 24,44 Z" fill="#2B2F26"/>
     </g>
   </g></g></g></g></g>
+<g class="fly plane" style="--from:-1130px;--to:1330px;animation-duration:13s;animation-delay:-0.5s"><g class="bob" style="animation-duration:1.9s"><g transform="translate(1000,515)"><path d="M-72,4 L-150,-34 M-72,4 L-150,40" stroke="#2B2F26" stroke-width="2" fill="none"/><g class="banner"><path d="M-150,-38 L-650,-38 L-622,3 L-650,44 L-150,44 Z" fill="#FFFDF8" stroke="#B4533C" stroke-width="4" stroke-linejoin="round"/><text x="-386" y="20" text-anchor="middle" textLength="420" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#2B2F26">De Madrid al cielo</text></g><path d="M-72,4 L-88,-36 L-66,-36 L-42,-8 Z" fill="#8E3F2D"/><path d="M-76,2 C-40,-16 -5,-22 30,-20 C58,-19 74,-10 76,2 C74,14 56,20 28,20 C-8,20 -48,14 -76,8 Z" fill="#B4533C"/><path d="M4,-17 C14,-30 34,-30 44,-18 Z" fill="#CFE0E4"/><rect x="-22" y="-42" width="72" height="10" rx="5" fill="#8E3F2D"/><path d="M0,-32 L6,-18 M32,-32 L28,-18" stroke="#8E3F2D" stroke-width="3"/><rect x="-14" y="6" width="58" height="11" rx="5" fill="#8E3F2D"/><path d="M18,18 L12,32 M34,18 L40,32" stroke="#2B2F26" stroke-width="3"/><circle cx="11" cy="34" r="6" fill="#2B2F26"/><circle cx="41" cy="34" r="6" fill="#2B2F26"/><g transform="translate(79,2)"><ellipse class="prop" rx="3.5" ry="30" fill="#2B2F26" opacity="0.55"/></g><circle cx="77" cy="2" r="5" fill="#2B2F26"/></g></g></g>
 </svg>

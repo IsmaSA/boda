@@ -134,12 +134,44 @@ def flight(x, y, scale, dur, flap, bob):
     )
 
 
+def plane(x, y, dur):
+    """Light aircraft towing a banner, flying left to right. (x, y) is the
+    plane's centre, where it stays when motion is off."""
+    lo, hi = -130 - x, 2330 - x  # nose enters at the left; banner leaves at the right
+    start = 0.04 * dur
+    body, trim = "#B4533C", "#8E3F2D"
+    return (
+        f'<g class="fly plane" style="--from:{lo}px;--to:{hi}px;animation-duration:{dur}s;animation-delay:{-start:.1f}s">'
+        f'<g class="bob" style="animation-duration:1.9s"><g transform="translate({x},{y})">'
+        # tow line and banner
+        f'<path d="M-72,4 L-150,-34 M-72,4 L-150,40" stroke="{INK}" stroke-width="2" fill="none"/>'
+        '<g class="banner">'
+        f'<path d="M-150,-38 L-650,-38 L-622,3 L-650,44 L-150,44 Z" fill="#FFFDF8" stroke="{body}" stroke-width="4" stroke-linejoin="round"/>'
+        f'<text x="-386" y="20" text-anchor="middle" textLength="420" lengthAdjust="spacingAndGlyphs" '
+        f'font-family="Georgia, \'Times New Roman\', serif" font-size="52" font-weight="700" fill="{INK}">De Madrid al cielo</text>'
+        '</g>'
+        # aircraft
+        f'<path d="M-72,4 L-88,-36 L-66,-36 L-42,-8 Z" fill="{trim}"/>'
+        f'<path d="M-76,2 C-40,-16 -5,-22 30,-20 C58,-19 74,-10 76,2 C74,14 56,20 28,20 C-8,20 -48,14 -76,8 Z" fill="{body}"/>'
+        '<path d="M4,-17 C14,-30 34,-30 44,-18 Z" fill="#CFE0E4"/>'
+        f'<rect x="-22" y="-42" width="72" height="10" rx="5" fill="{trim}"/>'
+        f'<path d="M0,-32 L6,-18 M32,-32 L28,-18" stroke="{trim}" stroke-width="3"/>'
+        f'<rect x="-14" y="6" width="58" height="11" rx="5" fill="{trim}"/>'
+        f'<path d="M18,18 L12,32 M34,18 L40,32" stroke="{INK}" stroke-width="3"/>'
+        f'<circle cx="11" cy="34" r="6" fill="{INK}"/><circle cx="41" cy="34" r="6" fill="{INK}"/>'
+        f'<g transform="translate(79,2)"><ellipse class="prop" rx="3.5" ry="30" fill="{INK}" opacity="0.55"/></g>'
+        f'<circle cx="77" cy="2" r="5" fill="{INK}"/>'
+        "</g></g></g>"
+    )
+
+
 ANIM = """
 @media (prefers-reduced-motion: no-preference) {
   .fly, .drift { animation: across linear infinite; }
   .bob { animation: bob ease-in-out infinite alternate; }
   .wing { animation: flap var(--flap, 1.6s) ease-in-out infinite; }
   .wing-down { animation-name: flap-low; }
+  .prop { animation: spin .18s linear infinite alternate; }
   .sunrise { animation: sunrise 7s cubic-bezier(.2,.7,.2,1) both; }
   .halo { transform-origin: 1170px 560px; animation: pulse 4.5s ease-in-out infinite alternate; }
   .h2 { animation-delay: -2.2s; }
@@ -149,6 +181,7 @@ ANIM = """
 @keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.35); } }
 @keyframes flap-low { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.55); } }
 @keyframes sunrise { from { transform: translateY(95px); } to { transform: translateY(0); } }
+@keyframes spin { from { transform: scaleY(1); } to { transform: scaleY(.15); } }
 @keyframes pulse { from { transform: scale(0.93); } to { transform: scale(1.09); } }
 """
 
@@ -212,6 +245,7 @@ parts.append(
     + flight(330, 335, 0.62, 44, 1.1, 2.3)
     + "</g>"
 )
+parts.append(plane(1000, 515, 13))
 parts.append("</svg>")
 
 with open("site/assets/img/dehesa.svg", "w", encoding="utf-8") as fh:
