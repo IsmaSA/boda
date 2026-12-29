@@ -142,7 +142,7 @@ def plane(x, y, dur):
     body, trim = "#B4533C", "#8E3F2D"
     return (
         f'<g class="fly plane" style="--from:{lo}px;--to:{hi}px;animation-duration:{dur}s;animation-delay:{-start:.1f}s">'
-        f'<g class="bob" style="animation-duration:1.9s"><g transform="translate({x},{y}) scale(0.8)">'
+        f'<g class="bob" style="animation-duration:1.9s"><g transform="translate({x},{y}) scale(0.64)">'
         # tow line and banner
         f'<path d="M-72,4 L-150,-34 M-72,4 L-150,40" stroke="{INK}" stroke-width="2" fill="none"/>'
         '<g class="banner">'
