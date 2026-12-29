@@ -749,6 +749,18 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
 .page__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 3rem; }
 
 @media (pointer: fine) { html { overscroll-behavior-y: none; } }
+/* Móvil: la cuenta atrás en una línea y zonas táctiles de al menos 44 px */
+@media (max-width: 23.5rem) {
+  .countdown { flex-wrap: nowrap; }
+  .countdown > * { padding-inline: 0.6rem; min-width: 0; }
+  .countdown > :first-child { padding-left: 0; }
+}
+@media (pointer: coarse) {
+  .lang button { min-width: 2.75rem; min-height: 2.75rem; }
+  .check__label { padding-block: 0.6rem; }
+  .clima__data summary { padding-block: 0.7rem; }
+}
+
 @media print {
   .header, .hero__art, .rsvp, .countdown, .carousel__btn { display: none !important; }
   .closing, .footer { background: none; color: var(--ink); }
