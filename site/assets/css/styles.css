@@ -264,7 +264,9 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
   font-variation-settings: 'opsz' 36, 'SOFT' 100; font-weight: 380;
 }
 .hero__welcome { max-width: 31rem; margin: 1rem 0 1.75rem; color: var(--ink-soft); }
-.hero__actions { margin: 0 0 2rem; }
+.hero__actions { margin: 0 0 0.9rem; }
+.hero__note { margin: 0 0 1.75rem; font-weight: 600; }
+.hero--photo .hero__note { color: var(--ivory); }
 
 .countdown {
   display: flex; flex-wrap: wrap; gap: 0;
@@ -286,7 +288,7 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
   .js .names > span { animation: settle 1.1s cubic-bezier(.2, .7, .2, 1) both; }
   .js .names .names__amp { animation-delay: 0.15s; }
   .js .names .names__b { animation-delay: 0.3s; }
-  .js .hero__date, .js .hero__welcome, .js .hero__actions, .js .countdown { animation: fade 0.9s 0.55s ease-out both; }
+  .js .hero__date, .js .hero__welcome, .js .hero__actions, .js .hero__note, .js .countdown { animation: fade 0.9s 0.55s ease-out both; }
 }
 @keyframes rise { from { transform: translateY(4%); opacity: 0.4; } to { transform: none; opacity: 1; } }
 @keyframes settle { from { transform: translateY(0.18em); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -97,6 +97,7 @@ function hero(cfg, lang) {
     <p class="hero__date"><time datetime="${esc(cfg.wedding.date)}">${esc(date)}</time><br>${esc(cfg.venue.town)}</p>
     <p class="hero__welcome">${esc(t(cfg.messages.welcome, lang))}</p>
     <p class="hero__actions"><a class="btn" href="#confirmar">${esc(u.cta)}</a></p>
+    <p class="hero__note">${esc(u.readAll)} <span aria-hidden="true">↓</span></p>
     <div class="countdown" data-countdown role="timer" aria-label="${esc(u.countdown.label)}">
       <noscript><p>${esc(date)}</p></noscript>
     </div>
