@@ -70,6 +70,62 @@
     <path d="M-6,4 C-2,18 8,32 24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C34,34 24,18 16,4 Z" fill="#FBF8F1"/>
     <path d="M24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C38,40 32,30 27,21 C26,28 25,36 24,44 Z" fill="#2B2F26"/>
     </g>
+  </g></g></g></g><g class="fly" style="--from:-780px;--to:1140px;animation-duration:36s;animation-delay:-14.6s"><g class="bob" style="animation-duration:3.0s"><g style="--flap:1.4s">
+  <g transform="translate(620,290) scale(0.80,0.80)" class="stork">
+    <path d="M-30,1 L-52,4 M-30,3 L-51,7" stroke="#B9774E" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="wing wing-up">
+    <path d="M-12,-2 C-16,-16 -26,-30 -40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-4,-28 4,-14 10,-2 Z" fill="#FBF8F1"/>
+    <path d="M-40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-6,-31 -1,-22 3,-14 C-1,-20 -8,-28 -16,-34 C-24,-37 -32,-40 -40,-42 Z" fill="#2B2F26"/>
+    </g>
+    <path d="M-34,0 C-24,-5 -6,-6 10,-4 C18,-3 24,-2 30,-2 L44,-3 C46,-2 46,0 44,1 L30,2 C22,4 10,6 -4,6 C-18,6 -28,4 -34,0 Z" fill="#FBF8F1"/>
+    <path d="M44,-3 L58,-1 L44,1 Z" fill="#B9774E"/>
+    <circle cx="41" cy="-1.4" r="0.9" fill="#2B2F26"/>
+    <g class="wing wing-down">
+    <path d="M-6,4 C-2,18 8,32 24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C34,34 24,18 16,4 Z" fill="#FBF8F1"/>
+    <path d="M24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C38,40 32,30 27,21 C26,28 25,36 24,44 Z" fill="#2B2F26"/>
+    </g>
+  </g></g></g></g><g class="fly" style="--from:-1580px;--to:340px;animation-duration:39s;animation-delay:-32.1s"><g class="bob" style="animation-duration:2.5s"><g style="--flap:1.2s">
+  <g transform="translate(1420,430) scale(0.70,0.70)" class="stork">
+    <path d="M-30,1 L-52,4 M-30,3 L-51,7" stroke="#B9774E" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="wing wing-up">
+    <path d="M-12,-2 C-16,-16 -26,-30 -40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-4,-28 4,-14 10,-2 Z" fill="#FBF8F1"/>
+    <path d="M-40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-6,-31 -1,-22 3,-14 C-1,-20 -8,-28 -16,-34 C-24,-37 -32,-40 -40,-42 Z" fill="#2B2F26"/>
+    </g>
+    <path d="M-34,0 C-24,-5 -6,-6 10,-4 C18,-3 24,-2 30,-2 L44,-3 C46,-2 46,0 44,1 L30,2 C22,4 10,6 -4,6 C-18,6 -28,4 -34,0 Z" fill="#FBF8F1"/>
+    <path d="M44,-3 L58,-1 L44,1 Z" fill="#B9774E"/>
+    <circle cx="41" cy="-1.4" r="0.9" fill="#2B2F26"/>
+    <g class="wing wing-down">
+    <path d="M-6,4 C-2,18 8,32 24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C34,34 24,18 16,4 Z" fill="#FBF8F1"/>
+    <path d="M24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C38,40 32,30 27,21 C26,28 25,36 24,44 Z" fill="#2B2F26"/>
+    </g>
+  </g></g></g></g><g class="fly" style="--from:-310px;--to:1610px;animation-duration:29s;animation-delay:-4.7s"><g class="bob" style="animation-duration:3.4s"><g style="--flap:1.45s">
+  <g transform="translate(150,440) scale(0.90,0.90)" class="stork">
+    <path d="M-30,1 L-52,4 M-30,3 L-51,7" stroke="#B9774E" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="wing wing-up">
+    <path d="M-12,-2 C-16,-16 -26,-30 -40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-4,-28 4,-14 10,-2 Z" fill="#FBF8F1"/>
+    <path d="M-40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-6,-31 -1,-22 3,-14 C-1,-20 -8,-28 -16,-34 C-24,-37 -32,-40 -40,-42 Z" fill="#2B2F26"/>
+    </g>
+    <path d="M-34,0 C-24,-5 -6,-6 10,-4 C18,-3 24,-2 30,-2 L44,-3 C46,-2 46,0 44,1 L30,2 C22,4 10,6 -4,6 C-18,6 -28,4 -34,0 Z" fill="#FBF8F1"/>
+    <path d="M44,-3 L58,-1 L44,1 Z" fill="#B9774E"/>
+    <circle cx="41" cy="-1.4" r="0.9" fill="#2B2F26"/>
+    <g class="wing wing-down">
+    <path d="M-6,4 C-2,18 8,32 24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C34,34 24,18 16,4 Z" fill="#FBF8F1"/>
+    <path d="M24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C38,40 32,30 27,21 C26,28 25,36 24,44 Z" fill="#2B2F26"/>
+    </g>
+  </g></g></g></g><g class="fly" style="--from:-980px;--to:940px;animation-duration:50s;animation-delay:-25.5s"><g class="bob" style="animation-duration:2.1s"><g style="--flap:1.0s">
+  <g transform="translate(820,385) scale(0.50,0.50)" class="stork">
+    <path d="M-30,1 L-52,4 M-30,3 L-51,7" stroke="#B9774E" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="wing wing-up">
+    <path d="M-12,-2 C-16,-16 -26,-30 -40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-4,-28 4,-14 10,-2 Z" fill="#FBF8F1"/>
+    <path d="M-40,-42 L-33,-45 L-28,-41 L-22,-44 L-18,-39 L-12,-41 C-6,-31 -1,-22 3,-14 C-1,-20 -8,-28 -16,-34 C-24,-37 -32,-40 -40,-42 Z" fill="#2B2F26"/>
+    </g>
+    <path d="M-34,0 C-24,-5 -6,-6 10,-4 C18,-3 24,-2 30,-2 L44,-3 C46,-2 46,0 44,1 L30,2 C22,4 10,6 -4,6 C-18,6 -28,4 -34,0 Z" fill="#FBF8F1"/>
+    <path d="M44,-3 L58,-1 L44,1 Z" fill="#B9774E"/>
+    <circle cx="41" cy="-1.4" r="0.9" fill="#2B2F26"/>
+    <g class="wing wing-down">
+    <path d="M-6,4 C-2,18 8,32 24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C34,34 24,18 16,4 Z" fill="#FBF8F1"/>
+    <path d="M24,44 L31,42 L33,47 L39,45 L38,50 L44,49 C38,40 32,30 27,21 C26,28 25,36 24,44 Z" fill="#2B2F26"/>
+    </g>
   </g></g></g></g></g>
 <g class="fly plane" style="--from:-1130px;--to:1330px;animation-duration:13s;animation-delay:-0.5s"><g class="bob" style="animation-duration:1.9s"><g transform="translate(1000,515) scale(0.64)"><path d="M-72,4 L-150,-34 M-72,4 L-150,40" stroke="#2B2F26" stroke-width="2" fill="none"/><g class="banner"><path d="M-150,-38 L-650,-38 L-622,3 L-650,44 L-150,44 Z" fill="#FFFDF8" stroke="#B4533C" stroke-width="4" stroke-linejoin="round"/><text x="-386" y="20" text-anchor="middle" textLength="420" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#2B2F26">De Madrid al cielo</text></g><path d="M-72,4 L-88,-36 L-66,-36 L-42,-8 Z" fill="#8E3F2D"/><path d="M-76,2 C-40,-16 -5,-22 30,-20 C58,-19 74,-10 76,2 C74,14 56,20 28,20 C-8,20 -48,14 -76,8 Z" fill="#B4533C"/><path d="M4,-17 C14,-30 34,-30 44,-18 Z" fill="#CFE0E4"/><rect x="-22" y="-42" width="72" height="10" rx="5" fill="#8E3F2D"/><path d="M0,-32 L6,-18 M32,-32 L28,-18" stroke="#8E3F2D" stroke-width="3"/><rect x="-14" y="6" width="58" height="11" rx="5" fill="#8E3F2D"/><path d="M18,18 L12,32 M34,18 L40,32" stroke="#2B2F26" stroke-width="3"/><circle cx="11" cy="34" r="6" fill="#2B2F26"/><circle cx="41" cy="34" r="6" fill="#2B2F26"/><g transform="translate(79,2)"><ellipse class="prop" rx="3.5" ry="30" fill="#2B2F26" opacity="0.55"/></g><circle cx="77" cy="2" r="5" fill="#2B2F26"/></g></g></g>
 </svg>
