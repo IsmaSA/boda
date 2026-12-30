@@ -349,7 +349,7 @@ export const config = {
             phone: '+34 687 28 95 89', url: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Suites%20Moma%20Centro&query_place_id=ChIJpRPcdABZFA0ROPA0S0QAaVY' },
           { name: 'Hotel Cortijo Santa Cruz', distance: { es: 'A unos 7 km', en: 'About 7 km away' },
             note: { es: 'Antiguo cortijo con patio y piscina en la carretera N-430. Hace falta coche.', en: 'Old farmhouse with a courtyard and pool on the N-430 road. You will need a car.' },
-            phone: '+34 924 83 24 15', url: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Cortijo%20Santa%20Cruz&query_place_id=ChIJP4vjCppXFA0Rrg9jSoL-E_A' },
+            phone: '+34 924 83 24 15', web: 'https://www.hotelcortijosantacruz.es/', url: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Cortijo%20Santa%20Cruz&query_place_id=ChIJP4vjCppXFA0Rrg9jSoL-E_A' },
         ],
       },
       {
@@ -357,7 +357,7 @@ export const config = {
         places: [
           { name: 'Hotel Vegas Altas', distance: { es: 'A unos 8 km', en: 'About 8 km away' },
             note: { es: 'Hotel con piscina y restaurante en la avenida de Badajoz.', en: 'Hotel with a pool and restaurant on Avenida de Badajoz.' },
-            phone: '+34 924 81 00 05', url: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Vegas%20Altas%20Don%20Benito&query_place_id=ChIJL_RGDhBbFA0RZhUDhDJbWSM' },
+            phone: '+34 924 81 00 05', web: 'https://www.hotelvegasaltas.com/', url: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Vegas%20Altas%20Don%20Benito&query_place_id=ChIJL_RGDhBbFA0RZhUDhDJbWSM' },
           { name: 'Tierra Restaurante Hotel', distance: { es: 'A unos 8 km', en: 'About 8 km away' },
             note: { es: 'Hotel con restaurante, muy bien valorado por quienes lo conocen.', en: 'Hotel with a restaurant, very well reviewed.' },
             phone: '+34 824 91 89 08', url: 'https://www.google.com/maps/search/?api=1&query=Tierra%20Restaurante%20Hotel%20Don%20Benito&query_place_id=ChIJ36Xd84BbFA0RPWY1E_SuQz8' },

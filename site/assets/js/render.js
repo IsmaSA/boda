@@ -524,6 +524,7 @@ function stay(cfg, lang) {
           ${has(t(p.note, lang)) ? `<p class="place__note">${esc(t(p.note, lang))}</p>` : ''}
           <p class="place__links">
             ${p.url ? `<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(isMaps(p.url) ? u.map : u.web)}<span class="sr"> (${esc(p.name)})</span></a>` : ''}
+            ${p.web ? `<a class="link" href="${esc(p.web)}" target="_blank" rel="noopener">${esc(u.web)}<span class="sr"> (${esc(p.name)})</span></a>` : ''}
             ${p.phone ? `<a class="link place__phone" href="tel:${esc(tel(p.phone))}"><span class="sr">${esc(u.phone)} ${esc(p.name)}: </span>${esc(p.phone)}</a>` : ''}
           </p>
         </li>`).join('')}

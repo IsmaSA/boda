@@ -33,7 +33,7 @@ export const ui = {
     travelTitle: 'Cómo llegar',
     travelVenue: 'El lugar',
     readAll: '¡Leed la web hasta el final!',
-    stay: { title: 'Dónde dormir', map: 'Ver en Google Maps', web: 'Web del hotel', phone: 'Teléfono', other: 'Apartamentos, casas y más hoteles', search: (n) => `Buscar en ${n}`, dates: 'Búsqueda preparada para la noche del 18 al 19 de septiembre de 2027.' },
+    stay: { title: 'Dónde dormir', map: 'Fotos y mapa', web: 'Web del hotel', phone: 'Teléfono', other: 'Apartamentos, casas y más hoteles', search: (n) => `Buscar en ${n}`, dates: 'Búsqueda preparada para la noche del 18 al 19 de septiembre de 2027.' },
     curiositiesTitle: 'Curiosidades de Villanueva',
     routes: {
       title: 'Rutas desde…',
@@ -191,7 +191,7 @@ export const ui = {
     travelTitle: 'Getting there',
     travelVenue: 'The venue',
     readAll: 'Read the website right to the end!',
-    stay: { title: 'Where to stay', map: 'View on Google Maps', web: 'Hotel website', phone: 'Phone', other: 'Apartments, houses and more hotels', search: (n) => `Search on ${n}`, dates: 'Search set for the night of 18 to 19 September 2027.' },
+    stay: { title: 'Where to stay', map: 'Photos and map', web: 'Hotel website', phone: 'Phone', other: 'Apartments, houses and more hotels', search: (n) => `Search on ${n}`, dates: 'Search set for the night of 18 to 19 September 2027.' },
     curiositiesTitle: 'Fun facts about Villanueva',
     routes: {
       title: 'Getting here from…',
