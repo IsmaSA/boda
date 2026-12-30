@@ -114,15 +114,6 @@ export const config = {
   // aquí { src: 'assets/img/fotos/nombre', width, height, alt: { es, en } }.
   // Para quitar una foto, borrad su bloque. hero: null = portada con la ilustración.
   // position (opcional) elige qué parte se ve si la foto se recorta: '50% 70%'.
-  // Protagonistas: poned nombre y foto (recorte sin fondo) cuando se puedan desvelar.
-  protagonists: [
-    { name: 'Ismael', role: { es: 'El novio', en: 'The groom' }, photo: { src: 'assets/img/protagonistas/ismael.webp', width: 712, height: 716, position: '42% 50%', alt: { es: 'Ismael tecleando en el portátil, con las uñas pintadas de rojo', en: 'Ismael at his laptop, with red nail polish' } } },
-    { name: 'Sara', role: { es: 'La novia', en: 'The bride' }, photo: { src: 'assets/img/protagonistas/sara.webp', width: 287, height: 552, position: '50% 0%', alt: { es: 'Sara montando a caballo', en: 'Sara on horseback' } } },
-    { role: { es: 'Guardián de los votos', en: 'Keeper of the vows' } },
-    { role: { es: 'Oficia la ceremonia', en: 'Officiant' } },
-    { role: { es: 'Oficia la ceremonia', en: 'Officiant' } },
-  ],
-
   photos: {
     hero: null,
     story: {

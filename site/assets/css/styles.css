@@ -187,7 +187,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .lang button:not([aria-pressed='true']):hover { background: rgb(38 42 33 / 0.07); }
 .menu-btn { display: none; }
 
-@media (max-width: 74.99rem) {
+@media (max-width: 63.99rem) {
   .nav {
     position: absolute; inset: calc(var(--header-h) + env(safe-area-inset-top)) 0 auto;
     background: var(--ivory); box-shadow: 0 1px 0 var(--line);
@@ -421,21 +421,6 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
   .sec__title { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
 }
 .sec__body { min-width: 0; }
-
-/* protagonists: couple on top side by side, ceremony below */
-.cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem 1rem; text-align: center; }
-.cast__item { grid-column: span 2; }
-.cast__item--photo { grid-column: span 3; }
-.cast__frame { aspect-ratio: 3 / 4; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: var(--straw); border-radius: 999px 999px 0 0; border-bottom: 2px solid var(--gold); }
-.cast__img { width: 100%; height: 100%; object-fit: cover; }
-.cast__sil { width: 76%; fill: var(--sage); }
-.cast__sil text { fill: var(--ivory); font: 60px var(--serif); text-anchor: middle; }
-.cast__name { margin: 0.7rem 0 0; font-family: var(--serif); font-size: var(--step-1); font-weight: 450; line-height: 1.2; }
-.cast__role { margin: 0.15rem 0 0; font-size: var(--step--1); font-weight: 600; color: var(--sage-deep); }
-@media (max-width: 30rem) {
-  .cast__item { grid-column: span 3; }
-  .cast__item:last-child:nth-child(odd) { grid-column: 2 / span 3; }
-}
 
 /* details */
 .bigdate { margin: 0 0 2.5rem; font-family: var(--serif); line-height: 1; }
