@@ -239,9 +239,6 @@ function travel(cfg, lang) {
   const d = cfg.details || {};
   const acc = cfg.travel?.accommodation || [];
   const blocks = [];
-  blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.travelVenue)}</h3>
-    <p><span translate="no">${esc(cfg.venue.name)}</span><br>${venueLines(cfg).map(esc).join('<br>')}</p>
-    ${cfg.venue.mapUrl ? `<p><a class="link" href="${esc(cfg.venue.mapUrl)}" target="_blank" rel="noopener">${esc(u.directions)}<span class="sr"> ${esc(u.directionsHint)}</span></a></p>` : ''}</div>`);
   if (has(d.parking)) blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.parking)}</h3><p>${esc(t(d.parking, lang))}</p></div>`);
   if (has(d.transport)) blocks.push(`<div class="tblock"><h3 class="h3">${esc(u.transport)}</h3><p>${esc(t(d.transport, lang))}</p></div>`);
   if (acc.length) {
@@ -254,7 +251,7 @@ function travel(cfg, lang) {
   <h2 class="h2 sec__title" id="travel-title">${esc(u.travelTitle)}</h2>
   <div class="sec__body">
     ${has(t(cfg.travel?.intro, lang)) ? `<p class="lede">${esc(t(cfg.travel.intro, lang))}</p>` : ''}
-    <div class="tgrid">${blocks.join('')}</div>
+    ${blocks.length ? `<div class="tgrid">${blocks.join('')}</div>` : ''}
     ${routes(cfg, lang)}
   </div>
 </section>`;
