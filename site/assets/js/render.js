@@ -31,7 +31,7 @@ export function venueLines(cfg) {
 export function renderHeader(cfg, lang) {
   const u = ui[lang];
   const links = [
-    ['nosotros', u.nav.story], ['boda', u.nav.details], ['programa', u.nav.schedule],
+    ['nosotros', u.nav.story], ['boda', u.nav.details], ['calor', u.nav.heat],
     ['como-llegar', u.nav.travel], ...(cfg.stay ? [['alojamiento', u.nav.stay]] : []), ['preguntas', u.nav.faq],
   ];
   return `
@@ -58,7 +58,7 @@ export function renderHeader(cfg, lang) {
 
 /* ---------------- main ---------------- */
 export function renderMain(cfg, lang) {
-  return [hero, story, gallery, details, schedule, travel, stay, rsvp, faq, closing, viewer].map((f) => f(cfg, lang)).join('\n');
+  return [hero, story, gallery, details, heat, travel, stay, rsvp, faq, closing, viewer].map((f) => f(cfg, lang)).join('\n');
 }
 
 /** A photo is either one file ('…/foto.jpg') or a base name with -640/-1280.webp versions. */
@@ -204,22 +204,13 @@ function mapBlock(cfg, lang) {
       </div>`;
 }
 
-function schedule(cfg, lang) {
+// Takes the place of the old "programme" section so the chart is not missed.
+function heat(cfg, lang) {
   const u = ui[lang];
-  const items = (cfg.schedule || []).filter((i) => i.time && has(t(i.title, lang)));
-  const body = items.length
-    ? `<ol class="timeline">${items.map((i) => `
-        <li class="timeline__item">
-          <time class="timeline__time" datetime="${esc(i.time)}">${esc(formatTime(i.time, lang))}</time>
-          <div><h3 class="timeline__title">${esc(t(i.title, lang))}</h3>
-          ${has(t(i.description, lang)) ? `<p>${esc(t(i.description, lang))}</p>` : ''}</div>
-        </li>`).join('')}</ol>`
-    : `<p class="soon">${esc(u.scheduleSoon)}</p>`;
-  const surprise = has(u.scheduleSurprise) ? `<p class="soon soon--surprise">${esc(u.scheduleSurprise)}</p>` : '';
   return `
-<section class="sec schedule" id="programa" aria-labelledby="schedule-title">
-  <h2 class="h2 sec__title" id="schedule-title">${esc(u.scheduleTitle)}</h2>
-  <div class="sec__body">${body}${surprise}</div>
+<section class="sec heat" id="calor" aria-labelledby="heat-title">
+  <h2 class="h2 sec__title" id="heat-title">${esc(u.heatTitle)}</h2>
+  <div class="sec__body">${climateFigure(lang)}</div>
 </section>`;
 }
 

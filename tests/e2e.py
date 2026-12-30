@@ -152,7 +152,7 @@ with sync_playwright() as p:
     def t_nav():
         pg = new_page()
         pg.goto(SITE)
-        for href in ["#nosotros", "#boda", "#programa", "#como-llegar", "#preguntas", "#confirmar"]:
+        for href in ["#nosotros", "#boda", "#calor", "#como-llegar", "#preguntas", "#confirmar"]:
             pg.click(f".nav a[href='{href}']")
             pg.wait_for_timeout(150)
             top = pg.evaluate(f"document.querySelector('{href}').getBoundingClientRect().top")
@@ -330,11 +330,11 @@ with sync_playwright() as p:
             fc = data[v]["forecast"]
             assert fc["pi"][0] < fc["ci"][0] < fc["fit"] < fc["ci"][1] < fc["pi"][1], fc
         pg = new_page()
-        pg.goto(SITE + "#preguntas")
-        q = pg.locator("details.qa:has(.clima)")
-        expect(q).to_have_count(1)
-        q.locator("summary.qa__q").click()
-        fig = q.locator("figure.clima")
+        pg.goto(SITE + "#calor")
+        expect(pg.locator("#heat-title")).to_have_text("¿Hará calor? ¡Por supuesto!")
+        fig = pg.locator("#calor figure.clima")
+        expect(pg.locator("figure.clima")).to_have_count(1)
+        expect(fig).to_be_visible()
         expect(fig.locator("svg[role=img] title")).to_have_text("Temperaturas del 15 al 21 de septiembre en Villanueva de la Serena")
         expect(fig.locator(".clima__mean")).to_have_count(20)
         expect(fig.locator(".clima__day")).to_have_count(140)
@@ -348,10 +348,8 @@ with sync_playwright() as p:
         expect(fig.locator("tbody tr").first.locator("th")).to_have_text("2017")
         axe(pg, "climate")
         pg.click("[data-lang=en]")
-        q = pg.locator("details.qa:has(.clima)")
-        if not q.get_attribute("open"):
-            q.locator("summary.qa__q").click()
-        expect(q.locator(".clima__lead")).to_contain_text(f"high of about {data['max']['forecast']['fit']:.1f} °C")
+        expect(pg.locator("#heat-title")).to_have_text("Will it be hot? Of course!")
+        expect(pg.locator("#calor .clima__lead")).to_contain_text(f"high of about {data['max']['forecast']['fit']:.1f} °C")
         assert not pg.errors, pg.errors
     t_climate()
 

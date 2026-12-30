@@ -188,11 +188,6 @@ export const config = {
     notes: [], // [{ es: '…', en: '…' }]
   },
 
-  // Programa del día. Mientras esté vacío se muestra «Próximamente…».
-  schedule: [
-    // { time: '12:30', title: { es: 'Ceremonia', en: 'Ceremony' }, description: { es: '…', en: '…' } },
-  ],
-
   travel: {
     intro: {
       es: 'Villanueva de la Serena está en las Vegas Altas del Guadiana, junto a Don Benito, en la provincia de Badajoz.',
@@ -416,12 +411,6 @@ export const config = {
         es: 'José Calderón, base de la selección española de baloncesto y de la NBA, nació en Villanueva. El lema del pueblo es «Puerta soy de La Serena», y por aquí lo llaman simplemente «la Villa».',
         en: 'José Calderón, point guard for the Spanish national basketball team and in the NBA, was born in Villanueva. The town motto is “Puerta soy de La Serena” (“I am the gateway to La Serena”), and locals simply call it “la Villa”.',
       },
-    },
-    {
-      q: { es: '¿Hará calor en septiembre?', en: 'Will it be hot in September?' },
-      a: { es: '', en: '' },
-      // Gráfico de temperaturas (datos en data/clima-villanueva.json; se recalcula con scripts/clima.py).
-      chart: 'clima',
     },
   ],
 
