@@ -31,7 +31,7 @@ export function venueLines(cfg) {
 export function renderHeader(cfg, lang) {
   const u = ui[lang];
   const links = [
-    ['nosotros', u.nav.story], ['boda', u.nav.details], ['calor', u.nav.heat],
+    ['nosotros', u.nav.story], ...(cfg.protagonists?.length ? [['protagonistas', u.nav.people]] : []), ['boda', u.nav.details], ['calor', u.nav.heat],
     ['como-llegar', u.nav.travel], ...(cfg.stay ? [['alojamiento', u.nav.stay]] : []), ['preguntas', u.nav.faq],
   ];
   return `
@@ -58,7 +58,7 @@ export function renderHeader(cfg, lang) {
 
 /* ---------------- main ---------------- */
 export function renderMain(cfg, lang) {
-  return [hero, story, gallery, details, heat, travel, stay, rsvp, faq, closing, viewer].map((f) => f(cfg, lang)).join('\n');
+  return [hero, story, protagonists, gallery, details, heat, travel, stay, rsvp, faq, closing, viewer].map((f) => f(cfg, lang)).join('\n');
 }
 
 /** A photo is either one file ('…/foto.jpg') or a base name with -640/-1280.webp versions. */
@@ -116,6 +116,32 @@ function story(cfg, lang) {
     <h2 id="story-title" class="h2 story__title">${esc(u.storyTitle)}</h2>
     <p class="story__body">${esc(t(cfg.messages.story, lang))}</p>
     <p class="story__sign" translate="no">${esc(cfg.couple.first)} <span aria-hidden="true">&amp;</span><span class="sr">${lang === 'en' ? 'and' : 'y'}</span> ${esc(cfg.couple.second)}</p>
+  </div>
+</section>`;
+}
+
+function protagonists(cfg, lang) {
+  const u = ui[lang];
+  const list = cfg.protagonists || [];
+  if (!list.length) return '';
+  const rings = '<svg class="cast__photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="9"><circle cx="122" cy="180" r="52"/><circle cx="178" cy="180" r="52"/></g></svg>';
+  const who = (p) => `<span class="cast__name">${esc(p.name)}</span><span class="cast__role">${esc(t(p.role, lang))}</span>`;
+  return `
+<section class="sec" id="protagonistas" aria-labelledby="people-title">
+  <h2 class="h2 sec__title" id="people-title">${esc(u.peopleTitle)}</h2>
+  <div class="sec__body" data-cast>
+    <p>${esc(u.peopleHint)}</p>
+    <ul class="cast" role="list">${list.map((p) => `
+      <li><button type="button" class="cast__card" aria-expanded="false">
+        ${p.photo ? picture(p.photo, lang, 'cast__photo', { sizes: '19rem' }) : rings}
+        <span class="cast__plate">${who(p)}</span>
+        <span class="cast__sheet">${who(p)}${p.facts.map((f) => `<span class="cast__row"><span class="cast__k">${esc(t(f.k, lang))}</span><span class="cast__v">${esc(t(f.v, lang))}</span></span>`).join('')}</span>
+      </button></li>`).join('')}
+    </ul>
+    <div class="cast__nav">
+      <button type="button" data-prev aria-label="${esc(u.peoplePrev)}"><span aria-hidden="true">‹</span></button>
+      <button type="button" data-next aria-label="${esc(u.peopleNext)}"><span aria-hidden="true">›</span></button>
+    </div>
   </div>
 </section>`;
 }
