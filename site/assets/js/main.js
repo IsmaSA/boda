@@ -8,7 +8,6 @@ import { initGallery } from './gallery.js';
 import { initMap } from './map.js';
 import { initCarousel } from './carousel.js';
 import { initRoutes } from './routes.js';
-import { initCast } from './cast.js';
 
 const PRERENDERED = document.documentElement.lang || 'es';
 const store = {
@@ -123,7 +122,6 @@ function wire() {
   initMap($main);
   initCarousel($main, lang);
   initRoutes($main);
-  initCast($main);
 }
 
 if (lang !== PRERENDERED) render();

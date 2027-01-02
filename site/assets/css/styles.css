@@ -187,7 +187,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .lang button:not([aria-pressed='true']):hover { background: rgb(38 42 33 / 0.07); }
 .menu-btn { display: none; }
 
-@media (max-width: 74.99rem) {
+@media (max-width: 63.99rem) {
   .nav {
     position: absolute; inset: calc(var(--header-h) + env(safe-area-inset-top)) 0 auto;
     background: var(--ivory); box-shadow: 0 1px 0 var(--line);
@@ -421,35 +421,6 @@ html:not(.js) .nav { position: static; visibility: visible; opacity: 1; transfor
   .sec__title { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
 }
 .sec__body { min-width: 0; }
-
-/* protagonists: one card next to another, sheet on click */
-.cast { list-style: none; margin: 0; padding: 0.9rem 0.25rem 1rem; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0.25rem; scrollbar-width: none; }
-.cast::-webkit-scrollbar { display: none; }
-.cast > li { flex: 0 0 min(78%, 17rem); scroll-snap-align: start; }
-@media (max-width: 22.4rem) { .cast > li { flex-basis: 96%; } }
-.cast__card { display: block; position: relative; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 10rem 10rem 0.5rem 0.5rem; overflow: hidden; background: var(--sage); color: var(--ink); cursor: pointer; transition: translate 0.35s, box-shadow 0.35s, filter 0.35s, opacity 0.35s; }
-.cast__card .cast__photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; color: var(--ivory); transition: scale 0.5s; transform-origin: 50% 0; }
-.cast__plate { position: absolute; inset: auto 0 0; padding: 0.75rem 0.8rem 0.8rem; background: var(--paper); text-align: center; }
-.cast__name { display: block; font: 450 1.3rem/1.15 var(--serif); }
-.cast__role { display: block; font-size: 0.875rem; color: var(--sage-deep); }
-.cast__sheet { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem 1.1rem 1.2rem; background: var(--ink); color: var(--ivory); text-align: left; translate: 0 101%; visibility: hidden; transition: translate 0.4s, visibility 0.4s; }
-.cast__sheet > .cast__name, .cast__sheet > .cast__role { text-align: center; }
-.cast__sheet > .cast__role { color: var(--straw); margin-bottom: 0.8rem; }
-.cast__row { display: block; padding: 0.35rem 0; border-top: 1px solid rgb(244 238 226 / 0.18); }
-.cast__k { display: block; font-size: 0.8rem; color: var(--straw); }
-.cast__v { display: block; font: 400 1.02rem/1.25 var(--serif); }
-.cast__card[aria-expanded='true'] { box-shadow: 0 0 0 3px var(--gold); }
-.cast__card[aria-expanded='true'] .cast__sheet { translate: 0; visibility: visible; }
-@media (hover: hover) {
-  .cast:has(.cast__card:hover) .cast__card:not(:hover) { opacity: 0.5; filter: grayscale(1); }
-  .cast__card:hover { translate: 0 -0.7rem; box-shadow: 0 0 0 3px var(--gold), 0 1rem 1.6rem rgb(38 42 33 / 0.25); }
-  .cast__card:hover .cast__photo { scale: 1.07; }
-}
-.cast__nav { display: flex; justify-content: center; gap: 1rem; }
-.cast__nav button { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--gold); background: none; color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
-.cast__nav button:hover:not(:disabled) { background: var(--straw); }
-.cast__nav button:disabled { opacity: 0.3; cursor: default; }
-html:not(.js) .cast__nav { display: none; }
 
 /* details */
 .bigdate { margin: 0 0 2.5rem; font-family: var(--serif); line-height: 1; }
